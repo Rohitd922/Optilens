@@ -36,7 +36,11 @@ class VariableInfo:
 @dataclass
 class ConstraintInfo:
     name: str
-    expression_str: str   # human-readable (e.g. "x + 2y <= 5")
+    expression_str: str        # e.g. "x + y >= 4"
+    sense: str | None = None   # "<=", ">=", "=="
+    rhs: float | None = None
+    slack: float | None = None
+    dual: float | None = None  # if available
     is_binding: bool | None = None
 
 

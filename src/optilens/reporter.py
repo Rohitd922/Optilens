@@ -25,4 +25,16 @@ def generate_console_report(model: ModelInfo) -> str:
     else:
         lines.append("  (no solution stored)")
 
+    lines.append("\nConstraints:")
+    if model.constraints:
+        for c in model.constraints:
+            bind_str = ""
+            if c.is_binding is True:
+                bind_str = " [binding]"
+            elif c.is_binding is False:
+                bind_str = " [non-binding]"
+            lines.append(f"  {c.name}: {c.expression_str}{bind_str}")
+    else:
+        lines.append("  (no constraints stored)")
+
     return "\n".join(lines)
