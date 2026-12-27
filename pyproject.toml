@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optilens"
+version = "0.2.0"
+description = "Solver-backed optimization model analysis and debugging (LP and MILP)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "scipy>=1.11,<2"]
+
+[project.optional-dependencies]
+pulp = ["PuLP>=3.3,<4"]
+legacy = ["PuLP>=3.3,<4", "openai>=2,<3"]
+
+[project.scripts]
+optilens = "optilens.engine_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

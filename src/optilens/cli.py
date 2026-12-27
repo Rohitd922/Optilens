@@ -4,7 +4,6 @@ import json
 
 from .loaders import from_pulp
 from .reporter import generate_console_report
-from .llm_client import LLMClient
 from .schema import ModelInfo
 
 def run_example():
@@ -53,7 +52,8 @@ def run_executive_report():
     # We use a lambda to handle the dataclasses serialization
     model_json = json.dumps(model_info, default=lambda o: o.__dict__, indent=2)
 
-    # 4. Initialize Client
+    # 4. Initialize Client (import only for the legacy LLM report).
+    from .llm_client import LLMClient
     try:
         llm = LLMClient()
     except ValueError as e:
