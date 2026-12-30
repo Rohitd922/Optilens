@@ -35,6 +35,25 @@ class PuLPAdapterTests(unittest.TestCase):
         self.assertEqual(solve(m).objective, -10)
         self.assertEqual(m.row_lower[0], -3)
 
+    def test_reject_sos1(self):
+        import pulp
+        p = pulp.LpProblem("sos1", pulp.LpMaximize)
+        x = pulp.LpVariable("x", lowBound=0, upBound=1)
+        y = pulp.LpVariable("y", lowBound=0, upBound=1)
+        p += x + y
+        p.sos1["exclusive"] = {x: 1, y: 2}
+        with self.assertRaisesRegex(ValueError, "SOS1/SOS2"):
+            from_pulp_model(p)
+
+    def test_reject_sos2(self):
+        import pulp
+        p = pulp.LpProblem("sos2", pulp.LpMaximize)
+        x = [pulp.LpVariable(f"x{i}", lowBound=0, upBound=1) for i in range(3)]
+        p += pulp.lpSum(x)
+        p.sos2["adjacent"] = {v: i + 1 for i, v in enumerate(x)}
+        with self.assertRaisesRegex(ValueError, "SOS1/SOS2"):
+            from_pulp_model(p)
+
     def test_no_objective(self):
         import pulp
         p = pulp.LpProblem("feasibility")

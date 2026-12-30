@@ -20,6 +20,8 @@ def from_pulp_model(problem):
         raise TypeError("expected a PuLP LpProblem")
     if problem.sense not in (pulp.LpMinimize, pulp.LpMaximize):
         raise ValueError("unsupported objective sense")
+    if problem.sos1 or problem.sos2:
+        raise ValueError("unsupported PuLP feature: SOS1/SOS2 constraints; OptiLens imports linear rows only")
     objective = problem.objective
     costs = {} if objective is None else dict(objective.items())
     offset = 0 if objective is None else float(objective.constant)

@@ -185,7 +185,8 @@ CI is configured for Python 3.10 and 3.12. Local validation used Python 3.12.
 - Current scope is linear and mixed-integer linear models; QP, nonlinear,
   robust/stochastic models and full algorithm selection are future extensions.
 - There is no native Gurobi/Pyomo/LP/MPS import yet; JSON, Python construction
-  and optional PuLP import are supported.
+  and optional PuLP import are supported. The PuLP bridge rejects models with
+  SOS1/SOS2 constraints rather than silently dropping them.
 - No solver-native IIS/Farkas certificate, exact arithmetic, persistent version
   store, or automatic big-M tightening is implemented.
 - This benchmark suite validates correctness and basic scale, not state-of-the-art
