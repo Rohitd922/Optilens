@@ -1,7 +1,7 @@
 # OptiLens — Optimization Insight Agent
 
 OptiLens v0.2 is a **deterministic optimization engine and debugger**, not an LLM wrapper.
-The Phase 1–2 implementation builds, solves and investigates sparse LP/MILP models
+The engine builds, solves and investigates sparse LP/MILP models
 with SciPy/HiGHS. It works offline after installation; no API key, prompts, GPU or
 paid solver is required. The original PuLP/Hugging Face prototype is retained.
 
@@ -251,7 +251,44 @@ and include run and model IDs in the JSON output. The two diagnostic reports
 remain in the benchmark output. Existing commands without history keep their
 usual behavior and require no database.
 
-## 6. Limits and next milestones
+## 6. Choosing experiments under a solve budget
+
+Start from a saved optimum and supply changes you can actually implement. The
+planner ranks them by their potential **net improvement** after a one-time cost.
+It reoptimizes selected changes, reuses compatible runs, and skips a change if
+its numerical upper bound cannot beat the best result within tolerance. Each
+alternative starts from the same baseline. Doing nothing earns zero.
+
+Try this with a fresh database. The first call can afford only one reoptimization.
+The second call reuses that result and tests the remaining alternative.
+
+```bash
+optilens example production-mix > production.json
+optilens history planning.sqlite run production.json
+cat > choices.json <<'JSON'
+[
+  {"kind":"row_upper", "name":"labor", "value":110},
+  {"kind":"row_upper", "name":"demand_A", "value":80}
+]
+JSON
+optilens history planning.sqlite plan 1 choices.json --budget 1
+optilens history planning.sqlite resume-plan 1 --budget 1
+optilens history planning.sqlite plans
+optilens history planning.sqlite show-plan 2
+```
+
+The first plan tests a higher sales limit on product A. Its marginal suggests
+a possible gain of 200, but material runs out and profit rises by only 100.
+The remaining labor option could still earn 150. The resumed plan tests it,
+finds that gain and closes the 50-unit gap. Each report gives the winning
+edit, run ID, numerical regret bound and the reason for each candidate's rank.
+
+See [how the bounds and ranking work](docs/planning.md) for the Python API,
+assumptions and limitations. Run `optilens planning-benchmark --budget 4` to
+audit against all 63 single changes on the six supply-chain models. See the
+[recorded audit](benchmarks/planning-results.json).
+
+## 7. Limits and next milestones
 
 - No language model or autonomous agent loop is connected to this engine.
 - Current scope is linear and mixed-integer linear models; QP, nonlinear,

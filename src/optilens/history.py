@@ -57,6 +57,11 @@ def _snapshot(model):
     return _json(data)
 
 
+def model_id(model):
+    """Canonical identity shared by the history store and experiment planner."""
+    return _digest(_snapshot(model))
+
+
 def _environment():
     try:
         version = metadata.version("optilens")
@@ -103,6 +108,18 @@ PRAGMA user_version = 1;
 """
 
 
+_PLANS = """
+CREATE TABLE IF NOT EXISTS plans (
+    plan_id INTEGER PRIMARY KEY,
+    baseline_id INTEGER NOT NULL REFERENCES runs,
+    created_at TEXT NOT NULL,
+    report TEXT NOT NULL,
+    checksum TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS run_lookup ON runs(parent_id, model_id, status);
+"""
+
+
 class ExperimentHistory:
     """Use as a context manager. Each successful write appends one run or replay pair."""
 
@@ -119,6 +136,8 @@ class ExperimentHistory:
                 raise ValueError(f"unsupported experiment history schema {version}")
             elif app_id != 0x4F50544C:
                 raise ValueError("not an OptiLens history database")
+            # Additive extension of v1. Old readers can still read and append runs.
+            db.executescript(_PLANS)
         except Exception:
             db.close()
             raise
@@ -137,6 +156,38 @@ class ExperimentHistory:
         return [dict(row) for row in self._db.execute(
             "SELECT run_id, model_id, model_name, parent_id, replay_of, created_at, status, objective "
             "FROM runs ORDER BY run_id")]
+
+    def list_plans(self):
+        return [dict(row) for row in self._db.execute(
+            "SELECT plan_id, baseline_id, created_at FROM plans ORDER BY plan_id")]
+
+    def _save_plan(self, report):
+        data = _json(report)
+        with self._db:
+            cursor = self._db.execute(
+                "INSERT INTO plans (baseline_id, created_at, report, checksum) VALUES (?, ?, ?, ?)",
+                (report["baseline_id"], datetime.now(timezone.utc).isoformat(), data, _digest(data)))
+            return self.get_plan(cursor.lastrowid)
+
+    def get_plan(self, plan_id: int):
+        row = self._db.execute("SELECT * FROM plans WHERE plan_id = ?", (plan_id,)).fetchone()
+        if row is None:
+            raise KeyError(f"unknown plan {plan_id}")
+        if _digest(row["report"]) != row["checksum"]:
+            raise ValueError(f"corrupt plan {plan_id}")
+        return dict(json.loads(row["report"]), plan_id=row["plan_id"], created_at=row["created_at"])
+
+    def matching_child(self, parent_id, snapshot_id, config):
+        """Only reuse completed children with identical inputs and solver settings."""
+        rows = self._db.execute(
+            "SELECT run_id FROM runs WHERE parent_id = ? AND model_id = ? "
+            "AND status = 'optimal' ORDER BY run_id DESC", (parent_id, snapshot_id))
+        for row in rows:
+            run = self._load(row["run_id"])
+            if run["config"] == config:
+                run.pop("snapshot")
+                return run
+        return None
 
     def get(self, run_id: int):
         row = self._db.execute("SELECT * FROM runs WHERE run_id = ?", (run_id,)).fetchone()

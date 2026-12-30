@@ -8,6 +8,8 @@ from pathlib import Path
 from .model import LinearModel
 from .solver import solve
 from .history import ExperimentHistory, SolverConfig
+from .planner import Intervention, plan_experiments, resume_plan
+from .planning_benchmarks import run_planning_benchmarks
 from .debugger import diagnose, compare_row_change, feasibility_relaxation
 from .benchmarks import (transportation, facility_location, capacitated_facility,
                          lot_sizing, production_mix, seeded_transportation, seeded_facility, infeasible_supply,
@@ -41,6 +43,16 @@ def _history_parser(sub):
     cmd.add_argument("database")
     actions = cmd.add_subparsers(dest="action", required=True)
     actions.add_parser("list", help="Summarize saved runs")
+    actions.add_parser("plans", help="List saved experiment plans")
+    show = actions.add_parser("show-plan", help="Inspect a saved plan and its evidence")
+    show.add_argument("plan_id", type=int)
+    resume = actions.add_parser("resume-plan", help="Reconsider a saved pool with additional solves")
+    resume.add_argument("plan_id", type=int)
+    resume.add_argument("--budget", type=int, required=True)
+    plan = actions.add_parser("plan", help="Rank and evaluate allowed single changes")
+    plan.add_argument("run_id", type=int, help="Saved optimal baseline")
+    plan.add_argument("candidates", help="Path to a JSON array of intervention objects")
+    plan.add_argument("--budget", required=True, type=int, help="Maximum new solves, including LP pricing")
     run = actions.add_parser("run", help="Solve and save a model, optionally as a branch")
     run.add_argument("model")
     run.add_argument("--parent", type=int)
@@ -61,6 +73,18 @@ def _history(args):
     with ExperimentHistory(args.database) as history:
         if args.action == "list":
             return history.list_runs()
+        if args.action == "plans":
+            return history.list_plans()
+        if args.action == "show-plan":
+            return history.get_plan(args.plan_id)
+        if args.action == "resume-plan":
+            return resume_plan(history, args.plan_id, budget=args.budget)
+        if args.action == "plan":
+            choices = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+            if not isinstance(choices, list) or not all(isinstance(c, dict) for c in choices):
+                raise ValueError("expected a JSON array of intervention objects")
+            return plan_experiments(history, args.run_id, [Intervention(**c) for c in choices],
+                                    budget=args.budget)
         if args.action == "show":
             return history.get(args.run_id)
         if args.action == "model":
@@ -80,6 +104,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="optilens", description="Deterministic LP/MILP engine and debugger")
     sub = p.add_subparsers(dest="command", required=True)
     _history_parser(sub)
+    audit = sub.add_parser("planning-benchmark", help="Compare planning with exhaustive reoptimization")
+    audit.add_argument("--budget", type=int, default=3, help="New solves per model")
     ex = sub.add_parser("example", help="Export a benchmark model as model JSON")
     ex.add_argument("name", choices=_examples())
     for name in ("solve", "debug", "benchmark", "compare", "repair"):
@@ -99,9 +125,15 @@ def main(argv=None):
             cmd.add_argument("--weights", help="JSON object mapping relaxable row names to positive costs")
     args = p.parse_args(argv)
     try:
+        if args.command == "planning-benchmark":
+            data = run_planning_benchmarks(args.budget)
+            _emit(data)
+            return 0 if data["all_passed"] else 1
         if args.command == "history":
             data = _history(args)
             _emit(data)
+            if args.action in ("plan", "resume-plan"):
+                return 1 if any(c["state"] == "unresolved" for c in data["candidates"]) else 0
             if args.action in ("run", "change"):
                 return 0 if data["status"] == "optimal" else 1
             if args.action == "replay":
