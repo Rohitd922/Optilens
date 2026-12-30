@@ -13,6 +13,7 @@ import numpy as np
 from .model import ModelBuilder
 from .solver import solve, certify
 from .debugger import diagnose
+from .history import ExperimentHistory, SolverConfig
 
 
 def transportation():
@@ -173,7 +174,7 @@ def unbounded_procurement():
     return b.build()
 
 
-def run_benchmarks(time_limit=30):
+def run_benchmarks(time_limit=30, *, history: ExperimentHistory | None = None):
     """Measure actual solver time, compare independent small-instance objectives."""
     facility, facility_ref = facility_location()
     lot, lot_ref = lot_sizing()
@@ -185,16 +186,25 @@ def run_benchmarks(time_limit=30):
     records = []
     started = perf_counter()
     for model, expected, upper in cases:
-        r = solve(model, time_limit=time_limit)
-        correct = (r.status == "optimal" and r.feasibility is not None and r.feasibility.feasible
-                   and (expected is None or abs(r.objective - expected) < 1e-6)
-                   and (upper is None or r.objective <= upper + 1e-6))
+        if history is None:
+            result = solve(model, time_limit=time_limit).to_dict()
+        else:
+            run = history.run(model, config=SolverConfig(time_limit=time_limit))
+            result = run["result"]
+        objective = result["objective"]
+        certificate = result["lp_certificate"]
+        correct = (result["status"] == "optimal" and (result["feasibility"] or {}).get("feasible")
+                   and (expected is None or abs(objective - expected) < 1e-6)
+                   and (upper is None or objective <= upper + 1e-6))
         records.append({"name": model.name, "variables": model.shape[1], "rows": model.shape[0],
-                        "nonzeros": model.A.nnz, "status": r.status, "objective": r.objective,
+                        "nonzeros": model.A.nnz, "status": result["status"], "objective": objective,
                         "reference_objective": expected, "feasible_baseline_cost": upper,
-                        "lp_certificate_verified": None if r.lp_certificate is None else r.lp_certificate.verified,
-                        "mip_best_bound": r.best_bound if model.is_mip else None,
-                        "seconds": r.elapsed_seconds, "passed": bool(correct)})
+                        "lp_certificate_verified": None if certificate is None else certificate["verified"],
+                        "mip_best_bound": result["best_bound"] if model.is_mip else None,
+                        "seconds": result["elapsed_seconds"], "passed": bool(correct)})
+        if history is not None:
+            records[-1]["run_id"] = run["run_id"]
+            records[-1]["model_id"] = run["model_id"]
     bad = diagnose(infeasible_supply(), time_limit=time_limit)
     ray = diagnose(unbounded_procurement(), time_limit=time_limit)
     diagnostics_pass = (bad["solve"]["status"] == "infeasible"

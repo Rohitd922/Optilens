@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 from pathlib import Path
 from .model import LinearModel
-from .solver import solve, certify
+from .solver import solve
+from .history import ExperimentHistory, SolverConfig
 from .debugger import diagnose, compare_row_change, feasibility_relaxation
 from .benchmarks import (transportation, facility_location, capacitated_facility,
                          lot_sizing, production_mix, seeded_transportation, seeded_facility, infeasible_supply,
@@ -34,15 +36,58 @@ def _emit(data):
     print(json.dumps(data, indent=2, allow_nan=False))
 
 
+def _history_parser(sub):
+    cmd = sub.add_parser("history", help="Record, inspect and replay experiments in SQLite")
+    cmd.add_argument("database")
+    actions = cmd.add_subparsers(dest="action", required=True)
+    actions.add_parser("list", help="Summarize saved runs")
+    run = actions.add_parser("run", help="Solve and save a model, optionally as a branch")
+    run.add_argument("model")
+    run.add_argument("--parent", type=int)
+    run.add_argument("--time-limit", type=float)
+    run.add_argument("--tol", type=float)
+    run.add_argument("--mip-rel-gap", type=float)
+    run.add_argument("--presolve", action=argparse.BooleanOptionalAction)
+    for name in ("show", "model", "replay", "change"):
+        action = actions.add_parser(name)
+        action.add_argument("run_id", type=int)
+        if name == "change":
+            action.add_argument("row")
+            action.add_argument("--lower", type=float)
+            action.add_argument("--upper", type=float)
+
+
+def _history(args):
+    with ExperimentHistory(args.database) as history:
+        if args.action == "list":
+            return history.list_runs()
+        if args.action == "show":
+            return history.get(args.run_id)
+        if args.action == "model":
+            return history.model(args.run_id).to_dict()
+        if args.action == "replay":
+            return history.replay(args.run_id)
+        if args.action == "change":
+            return history.change(args.run_id, args.row, lower=args.lower, upper=args.upper)
+        options = history.get(args.parent)["config"] if args.parent is not None else {}
+        for key in ("time_limit", "tol", "mip_rel_gap", "presolve"):
+            if getattr(args, key) is not None:
+                options[key] = getattr(args, key)
+        return history.run(_read(args.model), parent_id=args.parent, config=SolverConfig(**options))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="optilens", description="Deterministic LP/MILP engine and debugger")
     sub = p.add_subparsers(dest="command", required=True)
+    _history_parser(sub)
     ex = sub.add_parser("example", help="Export a benchmark model as model JSON")
     ex.add_argument("name", choices=_examples())
     for name in ("solve", "debug", "benchmark", "compare", "repair"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--time-limit", type=float, default=30)
-        if name != "benchmark":
+        if name == "benchmark":
+            cmd.add_argument("--history", help="SQLite database for the six benchmark solves")
+        else:
             cmd.add_argument("model", help="Path to OptiLens model JSON")
         if name == "debug":
             cmd.add_argument("--max-conflict-calls", type=int, default=100)
@@ -54,11 +99,24 @@ def main(argv=None):
             cmd.add_argument("--weights", help="JSON object mapping relaxable row names to positive costs")
     args = p.parse_args(argv)
     try:
+        if args.command == "history":
+            data = _history(args)
+            _emit(data)
+            if args.action in ("run", "change"):
+                return 0 if data["status"] == "optimal" else 1
+            if args.action == "replay":
+                check = data["replay"]
+                return 0 if check["outcome_matches"] and check.get("baseline_matches", True) else 1
+            return 0
         if args.command == "example":
             print(_examples()[args.name]().to_json())
             return 0
         if args.command == "benchmark":
-            data = run_benchmarks(args.time_limit)
+            if args.history is None:
+                data = run_benchmarks(args.time_limit)
+            else:
+                with ExperimentHistory(args.history) as history:
+                    data = run_benchmarks(args.time_limit, history=history)
             _emit(data)
             return 0 if data["all_passed"] else 1
         model = _read(args.model)
@@ -75,7 +133,7 @@ def main(argv=None):
             weights = None if args.weights is None else json.loads(args.weights)
             _emit(feasibility_relaxation(model, row_weights=weights, time_limit=args.time_limit))
         return 0
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, OverflowError) as exc:
         p.exit(2, f"optilens: {exc}\n")
 
 

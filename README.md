@@ -179,7 +179,79 @@ ranged rows, bound/equality duals, integrality, budget-limited conflicts,
 exact counterfactuals, serialization, CLI and the optional PuLP bridge.
 CI is configured for Python 3.10 and 3.12. Local validation used Python 3.12.
 
-## 5. Limits and next milestones
+## 5. Persistent experiment history
+
+History is opt-in. A local SQLite file holds the models, solver settings and
+evidence needed to repeat an experiment. Start with an empty database for
+the run numbers below. Otherwise use the IDs returned by each command.
+
+```bash
+optilens example production-mix > production.json
+optilens history study.sqlite run production.json --time-limit 30
+optilens history study.sqlite change 1 labor --upper 140
+optilens history study.sqlite show 2
+optilens history study.sqlite replay 2
+optilens history study.sqlite list
+optilens history study.sqlite model 2 > expanded.json
+```
+
+Run 1 earns 1,700. Run 2 changes the labor upper bound from 100 to 140
+and earns 2,200. Replaying run 2 re-solves both stored models, even if
+`production.json` has been deleted. Runs 3 and 4 point back to 1 and 2 via
+`replay_of`. Run 4 uses run 3 as its `parent_id` and again reports a change
+of +500. The pair commits together. For a longer chain, replay covers only
+the selected run and its immediate parent.
+
+For other changes, use `run edited.json --parent 1` after the database path,
+or supply a new model in Python. For example, closing facility 2 raises the
+minimum cost from 24 to 27.
+
+```python
+from optilens import ExperimentHistory, SolverConfig
+from optilens.benchmarks import facility_location
+
+model, _ = facility_location()
+with ExperimentHistory("facilities.sqlite") as history:
+    base = history.run(model, config=SolverConfig(time_limit=30))
+    closed = model.with_var_bounds("open_2", upper=0)
+    child = history.run(closed, parent_id=base["run_id"])
+    assert child["optimal_objective_change"] == 3
+    repeated = history.replay(child["run_id"])
+    assert repeated["replay"]["baseline_matches"]
+    assert repeated["replay"]["outcome_matches"]
+```
+
+- Each `run_id` identifies one solve. A SHA-256 `model_id` identifies a
+  normalized sparse JSON snapshot, including names and ordering. Repeated
+  solves share a snapshot. `list_runs()` returns summaries, `get(id)` returns
+  the record and `model(id)` restores the model.
+- `changes` compares named rows, variables, bounds, domains, sparse coefficients,
+  objective terms, sense and order. A rename appears as removal and addition.
+  Missing bounds are JSON null. The objective change is child minus parent,
+  only when both statuses are optimal. Check comparability if costs or units change.
+- Root defaults are no time limit, `tol=1e-6`, `mip_rel_gap=0` and presolve on.
+  Branches inherit settings. CLI flags `--time-limit`, `--tol`, `--mip-rel-gap`
+  and `--[no-]presolve` override individual settings. A Python `SolverConfig`
+  replaces the whole configuration.
+- `result` stores the full solver response, including available primal checks,
+  LP certificate or solver-reported MILP bound and gap. Run and change commands
+  save nonoptimal statuses and exit 1. Replay exits 1 for an outcome mismatch.
+  It compares status, feasibility and LP verification flags, objective, bound
+  and gap using the saved absolute tolerance for numbers. Alternative optimal
+  vectors and elapsed times can differ. Matching a status such as `limit`
+  does not certify optimality.
+- Replay uses the installed engine. It reports environment differences
+  separately using Python, platform, NumPy, SciPy, package version and source
+  hashes. Time-limited solves can vary. Keep the file private because it holds
+  complete inputs and solutions. Checksums detect accidental changes on load.
+  Anyone with write access can also replace the checksums.
+
+Run `optilens benchmark --history benchmarks.sqlite` to record the six solves
+and include run and model IDs in the JSON output. The two diagnostic reports
+remain in the benchmark output. Existing commands without history keep their
+usual behavior and require no database.
+
+## 6. Limits and next milestones
 
 - No language model or autonomous agent loop is connected to this engine.
 - Current scope is linear and mixed-integer linear models; QP, nonlinear,
@@ -187,13 +259,12 @@ CI is configured for Python 3.10 and 3.12. Local validation used Python 3.12.
 - There is no native Gurobi/Pyomo/LP/MPS import yet; JSON, Python construction
   and optional PuLP import are supported. The PuLP bridge rejects models with
   SOS1/SOS2 constraints rather than silently dropping them.
-- No solver-native IIS/Farkas certificate, exact arithmetic, persistent version
-  store, or automatic big-M tightening is implemented.
+- No solver-native IIS/Farkas certificate, exact arithmetic or automatic big-M
+  tightening is implemented.
 - This benchmark suite validates correctness and basic scale, not state-of-the-art
   performance or generalization across public datasets.
 - The original prototype's `schema.py`, `loaders.py` and reporting workflow
   remain separate and should not be confused with the new verified engine.
 
-The next milestone is a persistent experiment and provenance layer, followed
-by a tool-calling agent that proposes, executes and records mathematical
-experiments using this deterministic core.
+A future tool-calling agent could propose experiments through the same Python
+API. The history and replay workflow runs entirely inside the deterministic core.
