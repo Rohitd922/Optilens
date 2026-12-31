@@ -1,0 +1,328 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "budget_per_case": 4,
+  "implementation_budget": 2,
+  "max_size": 2,
+  "fee_per_edit": 1,
+  "baseline_calls": 6,
+  "cases": [
+    {
+      "name": "transportation",
+      "baseline": 43.0,
+      "singles": 2,
+      "pairs": 1,
+      "oracle_calls": 3,
+      "oracle_best_net_gain": 2.0,
+      "interactions": {
+        "positive": 0,
+        "negative": 0,
+        "additive": 1,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "calls": 1,
+      "auxiliary_calls": 0,
+      "screened": 2,
+      "best_indices": [
+        0
+      ],
+      "best_objective": 40.0,
+      "best_net_gain": 2.0,
+      "regret": 0.0,
+      "regret_bound": 0.0,
+      "interval_minimax_regret": 0.0,
+      "hit": true,
+      "greedy": {
+        "net_gain": 2.0,
+        "calls": 3,
+        "indices": [
+          0
+        ],
+        "hit": true
+      },
+      "shuffled_greedy": {
+        "trials": 1000,
+        "seed": 42,
+        "mean_net_gain": 2.0,
+        "hit_rate": 1.0
+      },
+      "full_greedy": {
+        "net_gain": 2.0,
+        "calls": 3,
+        "indices": [
+          0
+        ],
+        "hit": true
+      },
+      "passed": true
+    },
+    {
+      "name": "facility_location",
+      "baseline": 24.0,
+      "singles": 3,
+      "pairs": 3,
+      "oracle_calls": 6,
+      "oracle_best_net_gain": 3.0,
+      "interactions": {
+        "positive": 0,
+        "negative": 1,
+        "additive": 2,
+        "minimum": -3.0,
+        "maximum": 0.0
+      },
+      "calls": 4,
+      "auxiliary_calls": 0,
+      "screened": 0,
+      "best_indices": [
+        1,
+        2
+      ],
+      "best_objective": 19.5,
+      "best_net_gain": 2.5,
+      "regret": 0.5,
+      "regret_bound": 1.0,
+      "interval_minimax_regret": 1.5,
+      "hit": false,
+      "greedy": {
+        "net_gain": 3.0,
+        "calls": 4,
+        "indices": [
+          2
+        ],
+        "hit": true
+      },
+      "shuffled_greedy": {
+        "trials": 1000,
+        "seed": 42,
+        "mean_net_gain": 3.0,
+        "hit_rate": 1.0
+      },
+      "full_greedy": {
+        "net_gain": 3.0,
+        "calls": 5,
+        "indices": [
+          2
+        ],
+        "hit": true
+      },
+      "passed": true
+    },
+    {
+      "name": "capacitated_facility",
+      "baseline": 87.0,
+      "singles": 8,
+      "pairs": 28,
+      "oracle_calls": 36,
+      "oracle_best_net_gain": 19.5,
+      "interactions": {
+        "positive": 1,
+        "negative": 1,
+        "additive": 26,
+        "minimum": -8.0,
+        "maximum": 1.0
+      },
+      "calls": 4,
+      "auxiliary_calls": 1,
+      "screened": 9,
+      "best_indices": [
+        3,
+        7
+      ],
+      "best_objective": 65.5,
+      "best_net_gain": 19.5,
+      "regret": 0.0,
+      "regret_bound": 14.030555555555559,
+      "interval_minimax_regret": 18.03055555555556,
+      "hit": true,
+      "greedy": {
+        "net_gain": 11.0,
+        "calls": 4,
+        "indices": [
+          3
+        ],
+        "hit": false
+      },
+      "shuffled_greedy": {
+        "trials": 1000,
+        "seed": 42,
+        "mean_net_gain": 9.263,
+        "hit_rate": 0.0
+      },
+      "full_greedy": {
+        "net_gain": 19.5,
+        "calls": 15,
+        "indices": [
+          3,
+          7
+        ],
+        "hit": true
+      },
+      "passed": true
+    },
+    {
+      "name": "lot_sizing",
+      "baseline": 15.0,
+      "singles": 4,
+      "pairs": 6,
+      "oracle_calls": 10,
+      "oracle_best_net_gain": 3.0,
+      "interactions": {
+        "positive": 0,
+        "negative": 2,
+        "additive": 4,
+        "minimum": -0.5,
+        "maximum": 0.0
+      },
+      "calls": 1,
+      "auxiliary_calls": 0,
+      "screened": 9,
+      "best_indices": [
+        0,
+        3
+      ],
+      "best_objective": 10.0,
+      "best_net_gain": 3.0,
+      "regret": 0.0,
+      "regret_bound": 0.0,
+      "interval_minimax_regret": 0.0,
+      "hit": true,
+      "greedy": {
+        "net_gain": 1.5,
+        "calls": 4,
+        "indices": [
+          0
+        ],
+        "hit": false
+      },
+      "shuffled_greedy": {
+        "trials": 1000,
+        "seed": 42,
+        "mean_net_gain": 1.5,
+        "hit_rate": 0.0
+      },
+      "full_greedy": {
+        "net_gain": 3.0,
+        "calls": 7,
+        "indices": [
+          0,
+          3
+        ],
+        "hit": true
+      },
+      "passed": true
+    },
+    {
+      "name": "seeded_transportation_30x80_seed42",
+      "baseline": 3557.0,
+      "singles": 30,
+      "pairs": 435,
+      "oracle_calls": 465,
+      "oracle_best_net_gain": 22.0,
+      "interactions": {
+        "positive": 0,
+        "negative": 0,
+        "additive": 435,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "calls": 1,
+      "auxiliary_calls": 0,
+      "screened": 464,
+      "best_indices": [
+        8,
+        9
+      ],
+      "best_objective": 3533.0,
+      "best_net_gain": 22.0,
+      "regret": 0.0,
+      "regret_bound": 0.0,
+      "interval_minimax_regret": 22.0,
+      "hit": true,
+      "greedy": {
+        "net_gain": 0.0,
+        "calls": 4,
+        "indices": [],
+        "hit": false
+      },
+      "shuffled_greedy": {
+        "trials": 1000,
+        "seed": 42,
+        "mean_net_gain": 6.696,
+        "hit_rate": 0.0
+      },
+      "full_greedy": {
+        "net_gain": 22.0,
+        "calls": 59,
+        "indices": [
+          8,
+          9
+        ],
+        "hit": true
+      },
+      "passed": true
+    },
+    {
+      "name": "seeded_facility_8x24_seed17",
+      "baseline": 539.0,
+      "singles": 16,
+      "pairs": 120,
+      "oracle_calls": 136,
+      "oracle_best_net_gain": 49.5,
+      "interactions": {
+        "positive": 8,
+        "negative": 2,
+        "additive": 110,
+        "minimum": -7.0,
+        "maximum": 8.0
+      },
+      "calls": 4,
+      "auxiliary_calls": 1,
+      "screened": 37,
+      "best_indices": [
+        11,
+        13
+      ],
+      "best_objective": 487.5,
+      "best_net_gain": 49.5,
+      "regret": 0.0,
+      "regret_bound": 33.61310541310543,
+      "interval_minimax_regret": 33.61310541310543,
+      "hit": true,
+      "greedy": {
+        "net_gain": 11.0,
+        "calls": 4,
+        "indices": [
+          3
+        ],
+        "hit": false
+      },
+      "shuffled_greedy": {
+        "trials": 1000,
+        "seed": 42,
+        "mean_net_gain": 17.896,
+        "hit_rate": 0.0
+      },
+      "full_greedy": {
+        "net_gain": 49.5,
+        "calls": 31,
+        "indices": [
+          11,
+          13
+        ],
+        "hit": true
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "oracle_calls": 656,
+  "calls": 15,
+  "hits": 5,
+  "certified": 3,
+  "greedy_hits": 2,
+  "full_greedy_hits": 6
+}

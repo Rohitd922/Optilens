@@ -9,6 +9,8 @@ from .model import LinearModel
 from .solver import solve
 from .history import ExperimentHistory, SolverConfig
 from .planner import Intervention, plan_experiments, resume_plan
+from .portfolio import plan_portfolio
+from .portfolio_benchmarks import run_portfolio_benchmarks
 from .planning_benchmarks import run_planning_benchmarks
 from .debugger import diagnose, compare_row_change, feasibility_relaxation
 from .benchmarks import (transportation, facility_location, capacitated_facility,
@@ -53,6 +55,14 @@ def _history_parser(sub):
     plan.add_argument("run_id", type=int, help="Saved optimal baseline")
     plan.add_argument("candidates", help="Path to a JSON array of intervention objects")
     plan.add_argument("--budget", required=True, type=int, help="Maximum new solves, including LP pricing")
+    portfolio = actions.add_parser("portfolio", help="Combine compatible interventions")
+    portfolio.add_argument("run_id", type=int)
+    portfolio.add_argument("candidates", help="Path to a JSON array of intervention objects")
+    portfolio.add_argument("--budget", required=True, type=int, help="New solver calls including pricing")
+    portfolio.add_argument("--implementation-budget", required=True, type=float, help="Total fee limit")
+    portfolio.add_argument("--max-size", type=int, default=2)
+    portfolio.add_argument("--conflict", nargs=2, type=int, action="append", default=[],
+                           metavar=("I", "J"), help="Exclude this pair of zero-based indices, repeatable")
     run = actions.add_parser("run", help="Solve and save a model, optionally as a branch")
     run.add_argument("model")
     run.add_argument("--parent", type=int)
@@ -79,12 +89,16 @@ def _history(args):
             return history.get_plan(args.plan_id)
         if args.action == "resume-plan":
             return resume_plan(history, args.plan_id, budget=args.budget)
-        if args.action == "plan":
+        if args.action in ("plan", "portfolio"):
             choices = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
             if not isinstance(choices, list) or not all(isinstance(c, dict) for c in choices):
                 raise ValueError("expected a JSON array of intervention objects")
-            return plan_experiments(history, args.run_id, [Intervention(**c) for c in choices],
-                                    budget=args.budget)
+            edits = [Intervention(**c) for c in choices]
+            if args.action == "portfolio":
+                return plan_portfolio(history, args.run_id, edits, budget=args.budget,
+                                      implementation_budget=args.implementation_budget,
+                                      max_size=args.max_size, conflicts=args.conflict)
+            return plan_experiments(history, args.run_id, edits, budget=args.budget)
         if args.action == "show":
             return history.get(args.run_id)
         if args.action == "model":
@@ -106,6 +120,8 @@ def main(argv=None):
     _history_parser(sub)
     audit = sub.add_parser("planning-benchmark", help="Compare planning with exhaustive reoptimization")
     audit.add_argument("--budget", type=int, default=3, help="New solves per model")
+    pairs = sub.add_parser("portfolio-benchmark", help="Compare portfolio search with pairs and greedy")
+    pairs.add_argument("--budget", type=int, default=4, help="New solves per model")
     ex = sub.add_parser("example", help="Export a benchmark model as model JSON")
     ex.add_argument("name", choices=_examples())
     for name in ("solve", "debug", "benchmark", "compare", "repair"):
@@ -125,14 +141,15 @@ def main(argv=None):
             cmd.add_argument("--weights", help="JSON object mapping relaxable row names to positive costs")
     args = p.parse_args(argv)
     try:
-        if args.command == "planning-benchmark":
-            data = run_planning_benchmarks(args.budget)
+        if args.command in ("planning-benchmark", "portfolio-benchmark"):
+            audit = run_portfolio_benchmarks if args.command == "portfolio-benchmark" else run_planning_benchmarks
+            data = audit(args.budget)
             _emit(data)
             return 0 if data["all_passed"] else 1
         if args.command == "history":
             data = _history(args)
             _emit(data)
-            if args.action in ("plan", "resume-plan"):
+            if args.action in ("plan", "portfolio", "resume-plan"):
                 return 1 if any(c["state"] == "unresolved" for c in data["candidates"]) else 0
             if args.action in ("run", "change"):
                 return 0 if data["status"] == "optimal" else 1

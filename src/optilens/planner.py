@@ -1,4 +1,4 @@
-"""Budgeted selection of single interventions against one saved optimum."""
+"""Single-edit planning and shared numerical bounds for compatible interventions."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
@@ -117,29 +117,37 @@ class _DualBound:
                       zip(self.r, model.var_lower, model.var_upper)]
         self.lower += sum(self.terms)
 
-    def lower_bound(self, edit):
-        """Each allowed edit changes at most one row endpoint or one box term."""
+    def joint_lower_bound(self, edits):
+        """Combine all residual changes BEFORE minimizing a shared variable term."""
         m = self.model
         if self.lower == -inf:
             return -inf
-        if edit.kind.startswith("row_"):
-            i = m.row_names.index(edit.name)
-            y = self.y[edit.name]
-            price = max(y, 0) if edit.kind == "row_lower" else min(y, 0)
-            return self.lower + price * (_q(edit.value) - _q(getattr(m, edit.kind)[i]))
+        bound = self.lower
+        columns = {}
+        for edit in edits:
+            if edit.kind.startswith("row_"):
+                i = m.row_names.index(edit.name)
+                y = self.y[edit.name]
+                price = max(y, 0) if edit.kind == "row_lower" else min(y, 0)
+                bound += price * (_q(edit.value) - _q(getattr(m, edit.kind)[i]))
+                continue
 
-        j = m.var_names.index(edit.variable or edit.name)
-        lo, hi, r = m.var_lower[j], m.var_upper[j], self.r[j]
-        if edit.kind == "var_lower":
-            lo = edit.value
-        elif edit.kind == "var_upper":
-            hi = edit.value
-        elif edit.kind == "objective":
-            r += m.direction * (_q(edit.value) - _q(m.c[j]))
-        else:
-            i = m.row_names.index(edit.name)
-            r -= self.y[edit.name] * (_q(edit.value) - _q(m.A[i, j]))
-        return self.lower - self.terms[j] + _box_min(r, lo, hi)
+            j = m.var_names.index(edit.variable or edit.name)
+            lo, hi, r = columns.get(j, (m.var_lower[j], m.var_upper[j], self.r[j]))
+            if edit.kind == "var_lower":
+                lo = edit.value
+            elif edit.kind == "var_upper":
+                hi = edit.value
+            elif edit.kind == "objective":
+                r += m.direction * (_q(edit.value) - _q(m.c[j]))
+            else:
+                i = m.row_names.index(edit.name)
+                r -= self.y[edit.name] * (_q(edit.value) - _q(m.A[i, j]))
+            columns[j] = lo, hi, r
+
+        for j, (lo, hi, r) in columns.items():
+            bound += _box_min(r, lo, hi) - self.terms[j]
+        return bound
 
 
 def _optimal(run, mip):
@@ -149,33 +157,45 @@ def _optimal(run, mip):
             and (mip or (result["lp_certificate"] or {}).get("verified") is True))
 
 
-def _score(model, base, edit, dual):
-    """Return achievable and optimistic NET gains, both in original objective units."""
-    d = model.direction
-    z0 = _q(base["objective"])
-    lower, upper, source = 0, inf, None
+def _pricing(history, baseline_id, base, model, budget, needs_prices):
+    auxiliary, pricing = 0, base
+    if model.is_mip:
+        relaxed = model.relaxed()
+        pricing = history.matching_child(baseline_id, model_id(relaxed), base["config"])
+        if pricing is None and needs_prices and budget >= 2:
+            pricing = history.run(relaxed, parent_id=baseline_id)
+            auxiliary = 1
+    dual = None
+    if pricing is not None and _optimal(pricing, False):
+        dual = _DualBound(model, pricing["result"]["lp_certificate"])
+
+    return auxiliary, pricing, dual
+
+
+def _score_set(model, base, selected, fee, dual):
+    """Bound net gain by repricing the incumbent and the joint dual residual."""
+    d, z = model.direction, _q(base["objective"])
+    floor, ceiling, source = 0, inf, None
     if dual is not None:
-        upper = d * z0 - dual.lower_bound(edit)
-        if upper != inf:
+        ceiling = d * z - dual.joint_lower_bound(selected)
+        if ceiling != inf:
             source = "lp_dual"
-    if edit.kind == "objective":
-        # No feasible-set change. Evaluate the incumbent and bound the largest
-        # possible cost saving over the entire box, retaining any baseline gap.
-        j = model.var_names.index(edit.name)
-        delta = d * (_q(edit.value) - _q(model.c[j]))
-        lower = -delta * _q(base["result"]["x"][j])
-        bound = base["result"]["best_bound"]
-        # For LPs the recomputed dual already accounts for reduced-cost
-        # residuals. An approximate solver bound could undo that safeguard.
-        if model.is_mip and bound is not None:
-            gap = max(0, d * (z0 - _q(bound)))
-            cap = gap - _box_min(delta, model.var_lower[j], model.var_upper[j])
-            if cap < upper:
-                upper, source = cap, "objective_box"
-    floor = float(lower - _q(edit.cost))
-    if upper == inf or upper < lower - _q(base["config"]["tol"]):
-        return floor, None, None
-    return floor, float(max(lower, upper) - _q(edit.cost)), source
+    box = 0
+    for e in selected:
+        if e.kind == "objective":
+            j = model.var_names.index(e.name)
+            delta = d * (_q(e.value) - _q(model.c[j]))
+            floor -= delta * _q(base["result"]["x"][j])
+            box -= _box_min(delta, model.var_lower[j], model.var_upper[j])
+    # The MILP bound transfers only if the feasible set is unchanged.
+    bound = base["result"]["best_bound"]
+    if model.is_mip and bound is not None and all(e.kind == "objective" for e in selected):
+        cap = max(0, d * (z - _q(bound))) + box
+        if cap < ceiling:
+            ceiling, source = cap, "objective_box"
+    if ceiling == inf or ceiling < floor - _q(base["config"]["tol"]):
+        return float(floor - _q(fee)), None, None
+    return float(floor - _q(fee)), float(max(floor, ceiling) - _q(fee)), source
 
 
 def _record_outcome(row, run, base, model, *, reused):
@@ -184,13 +204,34 @@ def _record_outcome(row, run, base, model, *, reused):
         row["state"] = "unresolved"
         return
     gross = model.direction * (base["objective"] - run["objective"])
-    gain = gross - row["edit"]["cost"]
+    gain = gross - (row["cost"] if "cost" in row else row["edit"]["cost"])
     tol = base["config"]["tol"]
     if (gain < row["incumbent_gain"] - tol or
             (row["upper_bound"] is not None and gain > row["upper_bound"] + tol)):
         raise ValueError(f"run {run['run_id']} contradicts the numerical gain bounds")
     row.update(state="reused" if reused else "evaluated", net_gain=gain,
                objective=run["objective"], gross_gain=gross)
+
+
+def _evaluate(history, base, model, rows, best, calls, budget, make_child, *, tolerance=0):
+    """Spend the remaining calls in order and retain all unresolved bounds."""
+    for row in rows:
+        if row["state"] == "reused":
+            continue
+        if row["upper_bound"] is not None and row["upper_bound"] <= best + tolerance:
+            row["state"] = "screened"
+        elif calls < budget:
+            child = make_child(row)
+            run = history.run(child, parent_id=base["run_id"])
+            calls += 1
+            _record_outcome(row, run, base, model, reused=False)
+            if row["state"] == "evaluated":
+                best = max(best, row["net_gain"])
+
+    winner = next((r for r in rows if best > 0 and r["net_gain"] == best), None)
+    pending = [r["upper_bound"] for r in rows if r["net_gain"] is None]
+    regret = None if None in pending else max([best] + pending) - best
+    return calls, best, winner, regret
 
 
 def _rank(rows, best, tol):
@@ -220,6 +261,9 @@ def plan_experiments(history: ExperimentHistory, baseline_id: int, candidates, *
 def resume_plan(history: ExperimentHistory, plan_id: int, *, budget: int):
     """Reconsider a saved pool with additional calls and all compatible evidence."""
     prior = history.get_plan(plan_id)
+    if prior.get("kind") == "portfolio":
+        from .portfolio import _resume_portfolio
+        return _resume_portfolio(history, prior, budget)
     rows = sorted(prior["candidates"], key=lambda row: row["index"])
     edits = [Intervention(**row["edit"]) for row in rows]
     return _plan(history, prior["baseline_id"], edits, budget, previous=prior["plan_id"])
@@ -250,22 +294,12 @@ def _plan(history, baseline_id, edits, budget, previous):
         if old is not None and _optimal(old, model.is_mip):
             cached[i] = old
 
-    auxiliary = 0
-    pricing = base
-    if model.is_mip:
-        relaxed = model.relaxed()
-        pricing = history.matching_child(baseline_id, model_id(relaxed), base["config"])
-        needs_prices = any(e.kind != "objective" and i not in cached for i, e in enumerate(edits))
-        if pricing is None and needs_prices and budget >= 2:
-            pricing = history.run(relaxed, parent_id=baseline_id)
-            auxiliary = 1
-    dual = None
-    if pricing is not None and _optimal(pricing, False):
-        dual = _DualBound(model, pricing["result"]["lp_certificate"])
+    needs_prices = any(e.kind != "objective" and i not in cached for i, e in enumerate(edits))
+    auxiliary, pricing, dual = _pricing(history, baseline_id, base, model, budget, needs_prices)
 
     rows = []
     for i, edit in enumerate(edits):
-        floor, ceiling, source = _score(model, base, edit, dual)
+        floor, ceiling, source = _score_set(model, base, [edit], edit.cost, dual)
         row = {"index": i, "edit": asdict(edit), "incumbent_gain": floor,
                "upper_bound": ceiling, "bound_source": source, "net_gain": None,
                "priority": "upper_bound" if ceiling is not None else "unknown_bound",
@@ -276,23 +310,9 @@ def _plan(history, baseline_id, edits, budget, previous):
 
     best = max([0.0] + [r["net_gain"] for r in rows if r["state"] == "reused"])
     _rank(rows, best, tol)
-    calls = auxiliary
-    for row in rows:
-        if row["state"] == "reused":
-            continue
-        if row["upper_bound"] is not None and row["upper_bound"] <= best + tol:
-            row["state"] = "screened"
-        elif calls < budget:
-            child = edits[row["index"]].apply(model)
-            run = history.run(child, parent_id=baseline_id)
-            calls += 1
-            _record_outcome(row, run, base, model, reused=False)
-            if row["state"] == "evaluated":
-                best = max(best, row["net_gain"])
-
-    winner = next((r for r in rows if best > 0 and r["net_gain"] == best), None)
-    pending = [r["upper_bound"] for r in rows if r["net_gain"] is None]
-    regret = None if None in pending else max([best] + pending) - best
+    calls, best, winner, regret = _evaluate(
+        history, base, model, rows, best, auxiliary, budget,
+        lambda row: edits[row["index"]].apply(model), tolerance=tol)
     return history._save_plan({
         "method": "incumbent_then_upper_bound_v1", "planner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "baseline_id": base["run_id"], "previous_plan_id": previous,

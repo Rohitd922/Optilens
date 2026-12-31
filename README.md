@@ -288,7 +288,40 @@ assumptions and limitations. Run `optilens planning-benchmark --budget 4` to
 audit against all 63 single changes on the six supply-chain models. See the
 [recorded audit](benchmarks/planning-results.json).
 
-## 7. Limits and next milestones
+## 7. Combining interventions under two budgets
+
+Use `portfolio` when multiple permitted edits can be implemented together.
+This example raises capacity at site 3 and discounts its opening cost.
+With both edits the operating objective falls from 87 to 65.5. Two fees of
+1 leave a net improvement of 19.5. Start with a new database.
+
+```bash
+optilens example capacitated-facility > sites.json
+optilens history sites.sqlite run sites.json
+cat > edits.json <<'JSON'
+[
+  {"kind":"coefficient","name":"capacity_3","variable":"open_3","value":-16,"cost":1},
+  {"kind":"objective","name":"open_3","value":9.5,"cost":1}
+]
+JSON
+optilens history sites.sqlite portfolio 1 edits.json --implementation-budget 2 --max-size 2 --budget 4
+optilens history sites.sqlite show-plan 1
+optilens history sites.sqlite resume-plan 1 --budget 1
+optilens portfolio-benchmark --budget 4
+```
+
+The fee limit applies to the chosen subset. The call limit includes any new
+LP relaxation. The default size cap is two. Repeat `--conflict I J` to exclude
+pairs by zero-based input index. All affordable compatible subsets up to the
+cap are scored, so keep the menu small. The original `plan` still selects one
+edit at most.
+
+See the [portfolio model, proof and counterexamples](docs/portfolio.md) and
+[exhaustive pair comparison](benchmarks/portfolio-results.json). A zero
+`regret_bound` certifies the best choice in the supplied menu within numerical
+accuracy. A null bound means the remaining opportunity has no finite ceiling.
+
+## 8. Limits and next milestones
 
 - No language model or autonomous agent loop is connected to this engine.
 - Current scope is linear and mixed-integer linear models; QP, nonlinear,
