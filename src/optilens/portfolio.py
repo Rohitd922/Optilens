@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .history import ExperimentHistory, model_id
 from .planner import Intervention, _evaluate, _optimal, _pricing, _record_outcome, _score_set
+from .transfer import envelope_indices, transfer
 
 
 def _conflicts(model, edits, conflicts):
@@ -104,23 +105,53 @@ def _select(rows, best, calls):
 
 def plan_portfolio(history: ExperimentHistory, baseline_id: int, candidates, *,
                    implementation_budget: float, budget: int, max_size: int = 2,
-                   conflicts=()):
+                   conflicts=(), strategy="interval"):
     """Maximize net gain with a fee cap and a separate cap on new solver calls.
 
     Enumerates every affordable compatible subset up to max_size. Pass pairs
     of zero-based input indices in conflicts for additional business exclusions.
+    Use strategy="transfer" for adaptive bounds and a shared MIP relaxation,
+    or "reuse" for cross-portfolio evidence with the original pricing policy.
     """
     return _plan(history, baseline_id, list(candidates), implementation_budget,
-                 budget, max_size, conflicts, previous=None)
+                 budget, max_size, conflicts, previous=None, strategy=strategy)
 
 
 def _resume_portfolio(history, prior, budget):
     edits = [Intervention(**e) for e in prior["interventions"]]
     return _plan(history, prior["baseline_id"], edits, prior["implementation_budget"],
-                 budget, prior["max_size"], prior["conflicts"], prior["plan_id"])
+                 budget, prior["max_size"], prior["conflicts"], prior["plan_id"],
+                 prior.get("strategy", "interval"))
 
 
-def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous):
+def _evidence(history, baseline_id, base, model, budget, pools, cached, edits, blocked, strategy):
+    """Buy at most one auxiliary solve, retaining compatible cached evidence."""
+    needs_prices = any(ids not in cached and any(edits[i].kind != "objective" for i in ids)
+                       for ids, _ in pools)
+    envelope, envelope_run, spent = (), None, 0
+    if strategy == "transfer" and model.is_mip:
+        envelope = envelope_indices(pools, edits, blocked)
+        if envelope:
+            child = _apply(model, edits, envelope)
+            envelope_run = history.matching_child(baseline_id, model_id(child), base["config"])
+            if needs_prices and envelope_run is None and budget >= 2:
+                envelope_run = history.run(child, parent_id=baseline_id)
+                spent = 1
+            needs_prices = False
+        elif not needs_prices and not cached and len(pools) > 1:
+            # Buy LP prices only when the objective boxes leave room above
+            # the strongest attainable floor. Reserve one call for verification.
+            scores = [_score_set(model, base, [edits[i] for i in ids], fee, None)
+                      for ids, fee in pools]
+            floor = max([0.0] + [lo for lo, _, _ in scores])
+            needs_prices = any(hi is None or hi > floor for _, hi, _ in scores)
+    auxiliary, pricing, dual = _pricing(history, baseline_id, base, model, budget - spent, needs_prices)
+    return auxiliary + spent, pricing, dual, envelope, envelope_run
+
+
+def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous, strategy):
+    if strategy not in ("interval", "reuse", "transfer"):
+        raise ValueError("strategy must be interval, reuse or transfer")
     if type(budget) is not int or budget < 0:
         raise ValueError("budget must be a nonnegative integer")
     if type(size) is not int or size < 0:
@@ -142,9 +173,8 @@ def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous):
             if run is not None and _optimal(run, model.is_mip):
                 cached[ids] = run
 
-    needs_prices = any(ids not in cached and any(edits[i].kind != "objective" for i in ids)
-                       for ids, _ in pools)
-    auxiliary, pricing, dual = _pricing(history, baseline_id, base, model, budget, needs_prices)
+    auxiliary, pricing, dual, envelope, envelope_run = _evidence(
+        history, baseline_id, base, model, budget, pools, cached, edits, blocked, strategy)
 
     rows = []
     for ids, fee in pools:
@@ -152,19 +182,38 @@ def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous):
         floor, upper, source = _score_set(model, base, selected, fee, dual)
         row = dict(indices=ids, cost=fee, incumbent_gain=floor, upper_bound=upper,
                    bound_source=source, planned=False, state="deferred", run_id=None, status=None, net_gain=None)
+        if strategy != "interval":
+            row["floor_run_id"] = baseline_id
+            row["upper_run_id"] = (pricing["run_id"] if source == "lp_dual" else
+                                   baseline_id if source == "objective_box" else None)
         if ids in cached:
             _record_outcome(row, cached[ids], base, model, reused=True)
         rows.append(row)
+
+    on_success = None
+    if strategy != "interval":
+        def on_success(ids, run):
+            transfer(model, base, edits, rows, ids, run)
+
+        if envelope_run is not None and _optimal(envelope_run, True):
+            on_success(envelope, envelope_run)
+        for ids, run in cached.items():
+            on_success(ids, run)
+        for row in rows:
+            row["initial_floor"] = row["incumbent_gain"]
+            row["initial_upper"] = row["upper_bound"]
 
     best = max([0.0] + [r["net_gain"] for r in rows if r["state"] == "reused"])
     risk = _select(rows, best, budget - auxiliary)
     calls, best, winner, regret = _evaluate(
         history, base, model, rows, best, auxiliary, budget,
-        lambda row: _apply(model, edits, row["indices"]))
+        lambda row: _apply(model, edits, row["indices"]), on_success=on_success)
     return history._save_plan({
-        "kind": "portfolio", "method": "interval_minimax_v1",
+        "kind": "portfolio", "method": f"{strategy}_minimax_v1", "strategy": strategy,
+        "envelope_run_id": envelope_run["run_id"] if envelope_run else None,
+        "envelope_indices": envelope if envelope_run else [],
         "source_sha256": {n: sha256(Path(__file__).with_name(n).read_bytes()).hexdigest()
-                          for n in ("planner.py", "portfolio.py")},
+                          for n in ("planner.py", "portfolio.py", "transfer.py")},
         "baseline_id": base["run_id"], "previous_plan_id": previous,
         "baseline_objective": base["objective"], "sense": model.sense, "tolerance": tol,
         "budget": budget, "calls": calls, "auxiliary_calls": auxiliary,

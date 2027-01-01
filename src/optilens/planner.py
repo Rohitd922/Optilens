@@ -115,13 +115,14 @@ class _DualBound:
                     self.r[model.A.indices[k]] -= price * _q(model.A.data[k])
         self.terms = [_box_min(r, lo, hi) for r, lo, hi in
                       zip(self.r, model.var_lower, model.var_upper)]
-        self.lower += sum(self.terms)
+        # Prices from another portfolio may be unbounded on the reference
+        # model yet valid on the target. Defer those columns until repricing.
+        self.unbounded = {j for j, term in enumerate(self.terms) if term == -inf}
+        self.lower += sum(term for term in self.terms if term != -inf)
 
     def joint_lower_bound(self, edits):
         """Combine all residual changes BEFORE minimizing a shared variable term."""
         m = self.model
-        if self.lower == -inf:
-            return -inf
         bound = self.lower
         columns = {}
         for edit in edits:
@@ -145,8 +146,12 @@ class _DualBound:
                 r -= self.y[edit.name] * (_q(edit.value) - _q(m.A[i, j]))
             columns[j] = lo, hi, r
 
+        if not self.unbounded.issubset(columns):
+            return -inf
         for j, (lo, hi, r) in columns.items():
-            bound += _box_min(r, lo, hi) - self.terms[j]
+            bound += _box_min(r, lo, hi)
+            if j not in self.unbounded:
+                bound -= self.terms[j]
         return bound
 
 
@@ -213,7 +218,7 @@ def _record_outcome(row, run, base, model, *, reused):
                objective=run["objective"], gross_gain=gross)
 
 
-def _evaluate(history, base, model, rows, best, calls, budget, make_child, *, tolerance=0):
+def _evaluate(history, base, model, rows, best, calls, budget, make_child, *, tolerance=0, on_success=None):
     """Spend the remaining calls in order and retain all unresolved bounds."""
     for row in rows:
         if row["state"] == "reused":
@@ -227,6 +232,8 @@ def _evaluate(history, base, model, rows, best, calls, budget, make_child, *, to
             _record_outcome(row, run, base, model, reused=False)
             if row["state"] == "evaluated":
                 best = max(best, row["net_gain"])
+                if on_success is not None:
+                    on_success(row["indices"], run)
 
     winner = next((r for r in rows if best > 0 and r["net_gain"] == best), None)
     pending = [r["upper_bound"] for r in rows if r["net_gain"] is None]

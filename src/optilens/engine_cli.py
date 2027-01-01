@@ -61,6 +61,7 @@ def _history_parser(sub):
     portfolio.add_argument("--budget", required=True, type=int, help="New solver calls including pricing")
     portfolio.add_argument("--implementation-budget", required=True, type=float, help="Total fee limit")
     portfolio.add_argument("--max-size", type=int, default=2)
+    portfolio.add_argument("--strategy", choices=("interval", "reuse", "transfer"), default="interval")
     portfolio.add_argument("--conflict", nargs=2, type=int, action="append", default=[],
                            metavar=("I", "J"), help="Exclude this pair of zero-based indices, repeatable")
     run = actions.add_parser("run", help="Solve and save a model, optionally as a branch")
@@ -97,7 +98,8 @@ def _history(args):
             if args.action == "portfolio":
                 return plan_portfolio(history, args.run_id, edits, budget=args.budget,
                                       implementation_budget=args.implementation_budget,
-                                      max_size=args.max_size, conflicts=args.conflict)
+                                      max_size=args.max_size, conflicts=args.conflict,
+                                      strategy=args.strategy)
             return plan_experiments(history, args.run_id, edits, budget=args.budget)
         if args.action == "show":
             return history.get(args.run_id)
