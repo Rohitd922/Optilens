@@ -321,6 +321,14 @@ See the [portfolio model, proof and counterexamples](docs/portfolio.md) and
 `regret_bound` certifies the best choice in the supplied menu within numerical
 accuracy. A null bound means the remaining opportunity has no finite ceiling.
 
+Add `--strategy transfer` to `history ... portfolio` or pass
+`strategy="transfer"` to `plan_portfolio` to reuse checked solutions, LP
+prices and global MILP bounds. This can spend one call on a shared relaxation
+outside the implementation budget. Only an admissible, verified portfolio
+can win. `--strategy reuse` keeps the original pricing policy. The default
+is `interval`. See the [proofs and integrated MILP comparison](docs/transfer.md)
+and the [reproducible audit](benchmarks/transfer.json).
+
 ## 8. Limits and next milestones
 
 - No language model or autonomous agent loop is connected to this engine.

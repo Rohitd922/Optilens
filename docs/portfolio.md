@@ -5,6 +5,11 @@ decisions affect different coefficients. The planner can now evaluate them
 together, with a separate limit on the money spent and the solves used to
 choose. The original [single-edit planner](planning.md) remains available.
 
+The default strategy here is `interval`. See [cross-portfolio bounds](transfer.md)
+for the opt-in `reuse` and `transfer` strategies, proofs, a direct MILP
+comparison and the new audit. The original benchmark below is retained
+as the reference.
+
 ## Reproduce the small facility example
 
 ```python
