@@ -1,0 +1,3380 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tolerance": 1e-06,
+  "implementation_budget": 2,
+  "max_size": 2,
+  "original": {
+    "summary": {
+      "interval_4": {
+        "calls": 15,
+        "auxiliary": 2,
+        "partial": 0,
+        "hits": 5,
+        "certified": 3,
+        "total_regret": 0.5,
+        "seconds": 0.3447069480007485
+      },
+      "reuse_4": {
+        "calls": 15,
+        "auxiliary": 2,
+        "partial": 0,
+        "hits": 6,
+        "certified": 4,
+        "total_regret": 0.0,
+        "seconds": 0.389594604002923
+      },
+      "transfer_4": {
+        "calls": 11,
+        "auxiliary": 3,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 0.3358111960005772
+      },
+      "multi_4": {
+        "calls": 11,
+        "auxiliary": 3,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 0.36294858299879706
+      },
+      "tiered_4": {
+        "calls": 11,
+        "auxiliary": 3,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 0.34696871700361953
+      },
+      "interval_500": {
+        "calls": 137,
+        "auxiliary": 2,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 4.582165776000693
+      },
+      "reuse_500": {
+        "calls": 62,
+        "auxiliary": 2,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 2.295891320996816
+      },
+      "transfer_500": {
+        "calls": 11,
+        "auxiliary": 3,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 0.35598333699635987
+      },
+      "multi_500": {
+        "calls": 11,
+        "auxiliary": 3,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 0.3495944030000828
+      },
+      "tiered_500": {
+        "calls": 11,
+        "auxiliary": 3,
+        "partial": 0,
+        "hits": 6,
+        "certified": 6,
+        "total_regret": 0.0,
+        "seconds": 0.3469681189981202
+      },
+      "integrated": {
+        "calls": 6,
+        "hits": 6,
+        "certified": 6,
+        "seconds": 0.11223751600118703
+      }
+    },
+    "oracle_calls": 656,
+    "admissible": 656,
+    "cases": [
+      {
+        "name": "transportation",
+        "baseline": 43.0,
+        "optimum": 2.0,
+        "integrated": {
+          "indices": [
+            0
+          ],
+          "gain": 2.0,
+          "calls": 1,
+          "bound": 41.0,
+          "objective": 41.0,
+          "nodes": 1,
+          "seconds": 0.004005816001154017,
+          "solver_seconds": 0.0025768100003915606
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.008552959001463023,
+            "solver_seconds": 0.003435340000578435
+          },
+          "reuse_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.006480858000941225,
+            "solver_seconds": 0.0019183039985364303
+          },
+          "transfer_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.005264101000648225,
+            "solver_seconds": 0.001870441001301515
+          },
+          "multi_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.007043641999189276,
+            "solver_seconds": 0.0021690970006602583
+          },
+          "tiered_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.005847662001542631,
+            "solver_seconds": 0.0024080809998849872
+          },
+          "interval_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.005722046998926089,
+            "solver_seconds": 0.002226777000032598
+          },
+          "reuse_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.007306483999855118,
+            "solver_seconds": 0.00234647999968729
+          },
+          "transfer_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.006238990001293132,
+            "solver_seconds": 0.002071380999041139
+          },
+          "multi_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.007506698999350192,
+            "solver_seconds": 0.0022785749988543103
+          },
+          "tiered_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 2.0,
+            "indices": [
+              0
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.006698320999930729,
+            "solver_seconds": 0.002419787000690121
+          }
+        }
+      },
+      {
+        "name": "facility_location",
+        "baseline": 24.0,
+        "optimum": 3.0,
+        "integrated": {
+          "indices": [
+            2
+          ],
+          "gain": 3.0,
+          "calls": 1,
+          "bound": 21.0,
+          "objective": 21.0,
+          "nodes": 1,
+          "seconds": 0.005845498999406118,
+          "solver_seconds": 0.003781268998864107
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 0,
+            "gain": 2.5,
+            "indices": [
+              1,
+              2
+            ],
+            "regret_bound": 1.0,
+            "seconds": 0.02009246000125131,
+            "solver_seconds": 0.007404458998280461
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.0223712830011209,
+            "solver_seconds": 0.007828455998605932
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.021972257000015816,
+            "solver_seconds": 0.007998826000402914
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.024157031999493483,
+            "solver_seconds": 0.008269652998933452
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.022924544000488822,
+            "solver_seconds": 0.007957857998917461
+          },
+          "interval_500": {
+            "calls": 6,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.028978414000448538,
+            "solver_seconds": 0.011323317001370015
+          },
+          "reuse_500": {
+            "calls": 4,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.02393877699978475,
+            "solver_seconds": 0.007826843999282573
+          },
+          "transfer_500": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.023334681998676388,
+            "solver_seconds": 0.008462400999633246
+          },
+          "multi_500": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.022787044999859063,
+            "solver_seconds": 0.007785467998473905
+          },
+          "tiered_500": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 3.0,
+            "indices": [
+              2
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.022735238000677782,
+            "solver_seconds": 0.008130677000735886
+          }
+        }
+      },
+      {
+        "name": "capacitated_facility",
+        "baseline": 87.0,
+        "optimum": 19.5,
+        "integrated": {
+          "indices": [
+            3,
+            7
+          ],
+          "gain": 19.5,
+          "calls": 1,
+          "bound": 67.5,
+          "objective": 67.5,
+          "nodes": 1,
+          "seconds": 0.00877512300030503,
+          "solver_seconds": 0.0053548790001514135
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 14.030555555555559,
+            "seconds": 0.030449736999798915,
+            "solver_seconds": 0.01166350799940119
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 14.030555555555559,
+            "seconds": 0.03727121900010388,
+            "solver_seconds": 0.012079511001502397
+          },
+          "transfer_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.021727044999352074,
+            "solver_seconds": 0.005621612999675563
+          },
+          "multi_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.02294779399926483,
+            "solver_seconds": 0.005062414000349236
+          },
+          "tiered_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.02287289900050382,
+            "solver_seconds": 0.005028153000239399
+          },
+          "interval_500": {
+            "calls": 28,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.20804000600037398,
+            "solver_seconds": 0.11236602799726825
+          },
+          "reuse_500": {
+            "calls": 13,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.12050448399895686,
+            "solver_seconds": 0.04905991399573395
+          },
+          "transfer_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.0213384259986924,
+            "solver_seconds": 0.005117844999404042
+          },
+          "multi_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.023326632999669528,
+            "solver_seconds": 0.005641662999551045
+          },
+          "tiered_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.024684020998392953,
+            "solver_seconds": 0.005853948001458775
+          }
+        }
+      },
+      {
+        "name": "lot_sizing",
+        "baseline": 15.0,
+        "optimum": 3.0,
+        "integrated": {
+          "indices": [
+            0,
+            3
+          ],
+          "gain": 3.0,
+          "calls": 1,
+          "bound": 12.0,
+          "objective": 12.0,
+          "nodes": 1,
+          "seconds": 0.005986923000818933,
+          "solver_seconds": 0.004377064000436803
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.00808811399838305,
+            "solver_seconds": 0.0029937700001028134
+          },
+          "reuse_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.008841113000016776,
+            "solver_seconds": 0.0030392799999390263
+          },
+          "transfer_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.00990356799957226,
+            "solver_seconds": 0.0031553610006085364
+          },
+          "multi_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.009552801000609179,
+            "solver_seconds": 0.0035009180010092678
+          },
+          "tiered_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.01027038000029279,
+            "solver_seconds": 0.002916609000749304
+          },
+          "interval_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.008887541000149213,
+            "solver_seconds": 0.0035715450012503425
+          },
+          "reuse_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.00844426699950418,
+            "solver_seconds": 0.0030077999999775784
+          },
+          "transfer_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.00855533299909439,
+            "solver_seconds": 0.0030722880001121666
+          },
+          "multi_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.009861429000011412,
+            "solver_seconds": 0.003432131999943522
+          },
+          "tiered_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 3.0,
+            "indices": [
+              0,
+              3
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.009498776998952962,
+            "solver_seconds": 0.0036004239991598297
+          }
+        }
+      },
+      {
+        "name": "seeded_transportation_30x80_seed42",
+        "baseline": 3557.0,
+        "optimum": 22.0,
+        "integrated": {
+          "indices": [
+            9,
+            26
+          ],
+          "gain": 22.0,
+          "calls": 1,
+          "bound": 3535.0,
+          "objective": 3535.0,
+          "nodes": 1,
+          "seconds": 0.05684489799932635,
+          "solver_seconds": 0.023591748000399093
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.17139005399985763,
+            "solver_seconds": 0.014797429999816814
+          },
+          "reuse_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.18873357300071802,
+            "solver_seconds": 0.014189045999955852
+          },
+          "transfer_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.1886396940008126,
+            "solver_seconds": 0.012455120000595343
+          },
+          "multi_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.20599612499972864,
+            "solver_seconds": 0.013736408998738625
+          },
+          "tiered_4": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.19096322800032794,
+            "solver_seconds": 0.013215896000474459
+          },
+          "interval_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.14370252899971092,
+            "solver_seconds": 0.013647534999108757
+          },
+          "reuse_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.1895030309988215,
+            "solver_seconds": 0.013729799999055103
+          },
+          "transfer_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.21148404799896525,
+            "solver_seconds": 0.014659110000138753
+          },
+          "multi_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.19006028100011463,
+            "solver_seconds": 0.013968598999781534
+          },
+          "tiered_500": {
+            "calls": 1,
+            "auxiliary": 0,
+            "gain": 22.0,
+            "indices": [
+              8,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.18834612899991043,
+            "solver_seconds": 0.01320093400136102
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_8x24_seed17",
+        "baseline": 539.0,
+        "optimum": 49.5,
+        "integrated": {
+          "indices": [
+            11,
+            13
+          ],
+          "gain": 49.5,
+          "calls": 1,
+          "bound": 489.5,
+          "objective": 489.5,
+          "nodes": 1,
+          "seconds": 0.030779257000176585,
+          "solver_seconds": 0.023023812000246835
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 33.61310541310543,
+            "seconds": 0.1061336239999946,
+            "solver_seconds": 0.06088332900071691
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 30.63162393162395,
+            "seconds": 0.1258965580000222,
+            "solver_seconds": 0.06101476699768682
+          },
+          "transfer_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.08830453100017621,
+            "solver_seconds": 0.048144314998353366
+          },
+          "multi_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.09325118900051166,
+            "solver_seconds": 0.04657958999996481
+          },
+          "tiered_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.09409000400046352,
+            "solver_seconds": 0.048418573000162723
+          },
+          "interval_500": {
+            "calls": 100,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 4.186835239001084,
+            "solver_seconds": 3.503717908008184
+          },
+          "reuse_500": {
+            "calls": 42,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.9461942779998935,
+            "solver_seconds": 1.4082043939997675
+          },
+          "transfer_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.0850318579996383,
+            "solver_seconds": 0.04664035400128341
+          },
+          "multi_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.096052316001078,
+            "solver_seconds": 0.05106360499848961
+          },
+          "tiered_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              11,
+              13
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.09500563300025533,
+            "solver_seconds": 0.047055838998858235
+          }
+        }
+      }
+    ]
+  },
+  "stress": {
+    "summary": {
+      "interval_4": {
+        "calls": 20,
+        "auxiliary": 5,
+        "partial": 0,
+        "hits": 5,
+        "certified": 0,
+        "total_regret": 0.0,
+        "seconds": 0.18687358900206164
+      },
+      "reuse_4": {
+        "calls": 20,
+        "auxiliary": 5,
+        "partial": 0,
+        "hits": 5,
+        "certified": 0,
+        "total_regret": 0.0,
+        "seconds": 0.21517279900035646
+      },
+      "transfer_4": {
+        "calls": 13,
+        "auxiliary": 5,
+        "partial": 0,
+        "hits": 4,
+        "certified": 4,
+        "total_regret": 12.5,
+        "seconds": 0.15498465000200667
+      },
+      "multi_4": {
+        "calls": 13,
+        "auxiliary": 7,
+        "partial": 2,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 0.17176050799935183
+      },
+      "tiered_4": {
+        "calls": 13,
+        "auxiliary": 7,
+        "partial": 2,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 0.18004936800025462
+      },
+      "interval_500": {
+        "calls": 130,
+        "auxiliary": 5,
+        "partial": 0,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 1.2923416459980217
+      },
+      "reuse_500": {
+        "calls": 76,
+        "auxiliary": 5,
+        "partial": 0,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 0.8793340930005797
+      },
+      "transfer_500": {
+        "calls": 17,
+        "auxiliary": 5,
+        "partial": 0,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 0.18859069000063755
+      },
+      "multi_500": {
+        "calls": 13,
+        "auxiliary": 7,
+        "partial": 2,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 0.18016554200221435
+      },
+      "tiered_500": {
+        "calls": 13,
+        "auxiliary": 7,
+        "partial": 2,
+        "hits": 5,
+        "certified": 5,
+        "total_regret": 0.0,
+        "seconds": 0.18222436500218464
+      },
+      "integrated": {
+        "calls": 5,
+        "hits": 5,
+        "certified": 5,
+        "seconds": 0.062006210002437
+      }
+    },
+    "oracle_calls": 275,
+    "admissible": 195,
+    "cases": [
+      {
+        "name": "seeded_facility_5x12_seed71",
+        "baseline": 320.0,
+        "optimum": 37.5,
+        "integrated": {
+          "indices": [
+            5,
+            9
+          ],
+          "gain": 37.5,
+          "calls": 1,
+          "bound": 282.5,
+          "objective": 282.5,
+          "nodes": 1,
+          "seconds": 0.01102987000012945,
+          "solver_seconds": 0.007065141999191837
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 16.3028404344194,
+            "seconds": 0.03379889400093816,
+            "solver_seconds": 0.01398555400010082
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 16.297577276524663,
+            "seconds": 0.039646252000238746,
+            "solver_seconds": 0.014466591997916112
+          },
+          "transfer_4": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.035079950001090765,
+            "solver_seconds": 0.01399264000065159
+          },
+          "multi_4": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.034224332999656326,
+            "solver_seconds": 0.01220475899935991
+          },
+          "tiered_4": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.03556634800042957,
+            "solver_seconds": 0.01289719300075376
+          },
+          "interval_500": {
+            "calls": 24,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.20021292099954735,
+            "solver_seconds": 0.11554477399295138
+          },
+          "reuse_500": {
+            "calls": 14,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.1376925200002006,
+            "solver_seconds": 0.0612160259988741
+          },
+          "transfer_500": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.03345107899986033,
+            "solver_seconds": 0.013451086000713985
+          },
+          "multi_500": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.03511835500103189,
+            "solver_seconds": 0.013510968999980832
+          },
+          "tiered_500": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.033949515000131214,
+            "solver_seconds": 0.012802109000404016
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed72",
+        "baseline": 323.0,
+        "optimum": 42.5,
+        "integrated": {
+          "indices": [
+            6,
+            7
+          ],
+          "gain": 42.5,
+          "calls": 1,
+          "bound": 280.5,
+          "objective": 280.5,
+          "nodes": 1,
+          "seconds": 0.017261848999623908,
+          "solver_seconds": 0.013419612998404773
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 29.363254392666164,
+            "seconds": 0.047856196000793716,
+            "solver_seconds": 0.02627348700116272
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 29.339444868856646,
+            "seconds": 0.056168723000155296,
+            "solver_seconds": 0.031041457999890554
+          },
+          "transfer_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.027383681999708642,
+            "solver_seconds": 0.011887367998497211
+          },
+          "multi_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.029851516001144773,
+            "solver_seconds": 0.01080537099915091
+          },
+          "tiered_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.03633787100079644,
+            "solver_seconds": 0.013569126998845604
+          },
+          "interval_500": {
+            "calls": 29,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.33200150299853703,
+            "solver_seconds": 0.23088789399662346
+          },
+          "reuse_500": {
+            "calls": 18,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.23370587200042792,
+            "solver_seconds": 0.13805530900026497
+          },
+          "transfer_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.028561683000589255,
+            "solver_seconds": 0.013061776000540704
+          },
+          "multi_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.029026435000560014,
+            "solver_seconds": 0.011089797000749968
+          },
+          "tiered_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 42.5,
+            "indices": [
+              6,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.03480604800097353,
+            "solver_seconds": 0.01537162000022363
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed73",
+        "baseline": 292.0,
+        "optimum": 48.0,
+        "integrated": {
+          "indices": [
+            6,
+            9
+          ],
+          "gain": 48.0,
+          "calls": 1,
+          "bound": 244.0,
+          "objective": 244.0,
+          "nodes": 1,
+          "seconds": 0.01072504200055846,
+          "solver_seconds": 0.006052622999050072
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 46.35811965811966,
+            "seconds": 0.04068926800027839,
+            "solver_seconds": 0.019157834998623002
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 44.48376068376069,
+            "seconds": 0.042921592999846325,
+            "solver_seconds": 0.017889360000481247
+          },
+          "transfer_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.024125661999278236,
+            "solver_seconds": 0.008932421000281465
+          },
+          "multi_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.025888705999022932,
+            "solver_seconds": 0.008927795999625232
+          },
+          "tiered_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.028838259999247384,
+            "solver_seconds": 0.00971702899914817
+          },
+          "interval_500": {
+            "calls": 29,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.35948589100007666,
+            "solver_seconds": 0.2593383459989127
+          },
+          "reuse_500": {
+            "calls": 15,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.2185621299995546,
+            "solver_seconds": 0.12012056499770551
+          },
+          "transfer_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.024300915998537675,
+            "solver_seconds": 0.009716630998809705
+          },
+          "multi_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.03429592900101852,
+            "solver_seconds": 0.011612198000875651
+          },
+          "tiered_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 48.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.030679260000397335,
+            "solver_seconds": 0.009878245999061619
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed74",
+        "baseline": 434.0,
+        "optimum": 56.0,
+        "integrated": {
+          "indices": [
+            1,
+            7
+          ],
+          "gain": 56.0,
+          "calls": 1,
+          "bound": 378.0,
+          "objective": 378.0,
+          "nodes": 1,
+          "seconds": 0.015143914000873337,
+          "solver_seconds": 0.01149726199946599
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 15.44334650856392,
+            "seconds": 0.033977250999669195,
+            "solver_seconds": 0.014399042998775258
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 15.44334650856392,
+            "seconds": 0.04052774099909584,
+            "solver_seconds": 0.013696685995455482
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 43.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 24.5,
+            "seconds": 0.04348816200035799,
+            "solver_seconds": 0.017148267001175554
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.055208956999194925,
+            "solver_seconds": 0.024217721000241
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.05575371300074039,
+            "solver_seconds": 0.025536371002090164
+          },
+          "interval_500": {
+            "calls": 19,
+            "auxiliary": 1,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.2110959229994478,
+            "solver_seconds": 0.14281105599729926
+          },
+          "reuse_500": {
+            "calls": 14,
+            "auxiliary": 1,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.16172653499961598,
+            "solver_seconds": 0.08438079800180276
+          },
+          "transfer_500": {
+            "calls": 8,
+            "auxiliary": 1,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.07708576000004541,
+            "solver_seconds": 0.03253474000302958
+          },
+          "multi_500": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.056398292999801924,
+            "solver_seconds": 0.025901763001456857
+          },
+          "tiered_500": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 56.0,
+            "indices": [
+              1,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.059099295000123675,
+            "solver_seconds": 0.025183607003782527
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed75",
+        "baseline": 418.0,
+        "optimum": 50.5,
+        "integrated": {
+          "indices": [
+            6,
+            8
+          ],
+          "gain": 50.5,
+          "calls": 1,
+          "bound": 367.5,
+          "objective": 367.5,
+          "nodes": 1,
+          "seconds": 0.007845535001251847,
+          "solver_seconds": 0.004153334000875475
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 56.67948717948718,
+            "seconds": 0.030551980000382173,
+            "solver_seconds": 0.010519060999286012
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 54.06837606837607,
+            "seconds": 0.035908490001020255,
+            "solver_seconds": 0.010073543999169488
+          },
+          "transfer_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.024907194001571042,
+            "solver_seconds": 0.00881335100166325
+          },
+          "multi_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.026586996000332874,
+            "solver_seconds": 0.008572749999075313
+          },
+          "tiered_4": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.023553175999040832,
+            "solver_seconds": 0.007764341000438435
+          },
+          "interval_500": {
+            "calls": 29,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.18954540800041286,
+            "solver_seconds": 0.08874379000008048
+          },
+          "reuse_500": {
+            "calls": 15,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.12764703600078064,
+            "solver_seconds": 0.045286725004189066
+          },
+          "transfer_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.02519125200160488,
+            "solver_seconds": 0.008313145001011435
+          },
+          "multi_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.025326529999802005,
+            "solver_seconds": 0.008572979000746273
+          },
+          "tiered_500": {
+            "calls": 2,
+            "auxiliary": 1,
+            "gain": 50.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.023690247000558884,
+            "solver_seconds": 0.007902036999439588
+          }
+        }
+      }
+    ]
+  },
+  "levels": {
+    "summary": {
+      "interval_4": {
+        "calls": 44,
+        "auxiliary": 11,
+        "partial": 0,
+        "hits": 8,
+        "certified": 0,
+        "total_regret": 17.5,
+        "seconds": 0.6363493180015212
+      },
+      "reuse_4": {
+        "calls": 44,
+        "auxiliary": 11,
+        "partial": 0,
+        "hits": 8,
+        "certified": 0,
+        "total_regret": 17.5,
+        "seconds": 0.7950126159976207
+      },
+      "transfer_4": {
+        "calls": 44,
+        "auxiliary": 11,
+        "partial": 0,
+        "hits": 8,
+        "certified": 0,
+        "total_regret": 17.5,
+        "seconds": 0.8371805989991117
+      },
+      "multi_4": {
+        "calls": 44,
+        "auxiliary": 33,
+        "partial": 22,
+        "hits": 8,
+        "certified": 0,
+        "total_regret": 19.5,
+        "seconds": 1.101985399998739
+      },
+      "tiered_4": {
+        "calls": 41,
+        "auxiliary": 22,
+        "partial": 11,
+        "hits": 10,
+        "certified": 6,
+        "total_regret": 10.0,
+        "seconds": 0.9445526229992538
+      },
+      "interval_500": {
+        "calls": 980,
+        "auxiliary": 11,
+        "partial": 0,
+        "hits": 11,
+        "certified": 11,
+        "total_regret": 0.0,
+        "seconds": 14.956716037997467
+      },
+      "reuse_500": {
+        "calls": 567,
+        "auxiliary": 11,
+        "partial": 0,
+        "hits": 11,
+        "certified": 11,
+        "total_regret": 0.0,
+        "seconds": 10.717150372000106
+      },
+      "transfer_500": {
+        "calls": 567,
+        "auxiliary": 11,
+        "partial": 0,
+        "hits": 11,
+        "certified": 11,
+        "total_regret": 0.0,
+        "seconds": 10.782551547001276
+      },
+      "multi_500": {
+        "calls": 178,
+        "auxiliary": 114,
+        "partial": 103,
+        "hits": 11,
+        "certified": 11,
+        "total_regret": 0.0,
+        "seconds": 3.8781920050005283
+      },
+      "tiered_500": {
+        "calls": 58,
+        "auxiliary": 22,
+        "partial": 11,
+        "hits": 11,
+        "certified": 11,
+        "total_regret": 0.0,
+        "seconds": 1.304902300997128
+      },
+      "integrated": {
+        "calls": 11,
+        "hits": 11,
+        "certified": 11,
+        "seconds": 0.28171541599840566
+      }
+    },
+    "oracle_calls": 1224,
+    "admissible": 1224,
+    "cases": [
+      {
+        "name": "capacitated_facility",
+        "baseline": 87.0,
+        "optimum": 19.5,
+        "integrated": {
+          "indices": [
+            3,
+            7
+          ],
+          "gain": 19.5,
+          "calls": 1,
+          "bound": 67.5,
+          "objective": 67.5,
+          "nodes": 1,
+          "seconds": 0.008790751999185886,
+          "solver_seconds": 0.0047911830006341916
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 14.030555555555559,
+            "seconds": 0.030771818999710376,
+            "solver_seconds": 0.011002238001310616
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 14.030555555555559,
+            "seconds": 0.03658365099909133,
+            "solver_seconds": 0.010051896999357268
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 14.030555555555559,
+            "seconds": 0.04289500400045654,
+            "solver_seconds": 0.011405339999328135
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 11.041666666666671,
+            "seconds": 0.052642643999206484,
+            "solver_seconds": 0.010839961001693155
+          },
+          "tiered_4": {
+            "calls": 3,
+            "auxiliary": 2,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.037693111999033135,
+            "solver_seconds": 0.008427424001638428
+          },
+          "interval_500": {
+            "calls": 66,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.41274505000001227,
+            "solver_seconds": 0.22999174800133915
+          },
+          "reuse_500": {
+            "calls": 36,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.3144620879993454,
+            "solver_seconds": 0.12615606500185095
+          },
+          "transfer_500": {
+            "calls": 36,
+            "auxiliary": 1,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.31683373899977596,
+            "solver_seconds": 0.12617916099407012
+          },
+          "multi_500": {
+            "calls": 9,
+            "auxiliary": 8,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.1088725079989672,
+            "solver_seconds": 0.028553528998600086
+          },
+          "tiered_500": {
+            "calls": 3,
+            "auxiliary": 2,
+            "gain": 19.5,
+            "indices": [
+              3,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.035562155999286915,
+            "solver_seconds": 0.008446137000646559
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed96",
+        "baseline": 387.0,
+        "optimum": 30.5,
+        "integrated": {
+          "indices": [
+            7,
+            9
+          ],
+          "gain": 30.5,
+          "calls": 1,
+          "bound": 356.5,
+          "objective": 356.5,
+          "nodes": 1,
+          "seconds": 0.019733847999305,
+          "solver_seconds": 0.013579344000390847
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 28.36248710010323,
+            "seconds": 0.04244313299932401,
+            "solver_seconds": 0.015803665002749767
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 28.36248710010323,
+            "seconds": 0.057414790000621,
+            "solver_seconds": 0.01615296699856117
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 28.36248710010323,
+            "seconds": 0.06122166499881132,
+            "solver_seconds": 0.018402870000500116
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 24.423890608875162,
+            "seconds": 0.08528434999971068,
+            "solver_seconds": 0.016734781002014643
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 2,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 6.5,
+            "seconds": 0.07165830499980075,
+            "solver_seconds": 0.021563309999692137
+          },
+          "interval_500": {
+            "calls": 104,
+            "auxiliary": 1,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.8956008149998524,
+            "solver_seconds": 0.5493535910100036
+          },
+          "reuse_500": {
+            "calls": 52,
+            "auxiliary": 1,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.6877581370008556,
+            "solver_seconds": 0.29007270299734955
+          },
+          "transfer_500": {
+            "calls": 52,
+            "auxiliary": 1,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.797869357998934,
+            "solver_seconds": 0.3371402049979224
+          },
+          "multi_500": {
+            "calls": 15,
+            "auxiliary": 12,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.2813794199992117,
+            "solver_seconds": 0.08789626000543649
+          },
+          "tiered_500": {
+            "calls": 5,
+            "auxiliary": 2,
+            "gain": 30.5,
+            "indices": [
+              7,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.09185998099928838,
+            "solver_seconds": 0.028142854998804978
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed97",
+        "baseline": 308.0,
+        "optimum": 36.0,
+        "integrated": {
+          "indices": [
+            5,
+            7
+          ],
+          "gain": 36.0,
+          "calls": 1,
+          "bound": 272.0,
+          "objective": 272.0,
+          "nodes": 1,
+          "seconds": 0.011928259998967405,
+          "solver_seconds": 0.0066895960007968824
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 17.01612903225808,
+            "seconds": 0.046541239998987294,
+            "solver_seconds": 0.01655458599998383
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 17.01612903225808,
+            "seconds": 0.0663565099985135,
+            "solver_seconds": 0.01637504699829151
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 17.01612903225808,
+            "seconds": 0.06524848700064467,
+            "solver_seconds": 0.017825238999648718
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 17.682795698924743,
+            "seconds": 0.0978833509998367,
+            "solver_seconds": 0.025415267000425956
+          },
+          "tiered_4": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.057038566999835894,
+            "solver_seconds": 0.017004723000354716
+          },
+          "interval_500": {
+            "calls": 37,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.3700706510007876,
+            "solver_seconds": 0.19543515299847058
+          },
+          "reuse_500": {
+            "calls": 23,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.34819308199985244,
+            "solver_seconds": 0.12579849500434648
+          },
+          "transfer_500": {
+            "calls": 23,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.3449958080000215,
+            "solver_seconds": 0.12043349899613531
+          },
+          "multi_500": {
+            "calls": 7,
+            "auxiliary": 5,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.15528567399996973,
+            "solver_seconds": 0.051529425001717755
+          },
+          "tiered_500": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 36.0,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.058057955000549555,
+            "solver_seconds": 0.015834379999432713
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed98",
+        "baseline": 242.0,
+        "optimum": 31.5,
+        "integrated": {
+          "indices": [
+            5,
+            9
+          ],
+          "gain": 31.5,
+          "calls": 1,
+          "bound": 210.5,
+          "objective": 210.5,
+          "nodes": 1,
+          "seconds": 0.02246532899880549,
+          "solver_seconds": 0.017098115000408143
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 29.5,
+            "indices": [
+              5,
+              6
+            ],
+            "regret_bound": 32.11238095238097,
+            "seconds": 0.05482986700008041,
+            "solver_seconds": 0.024636561000079382
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 29.5,
+            "indices": [
+              5,
+              6
+            ],
+            "regret_bound": 31.983809523809533,
+            "seconds": 0.07391134299905389,
+            "solver_seconds": 0.025142475999018643
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 29.5,
+            "indices": [
+              5,
+              6
+            ],
+            "regret_bound": 31.983809523809533,
+            "seconds": 0.06716022299951874,
+            "solver_seconds": 0.022297334999166196
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 29.5,
+            "indices": [
+              5,
+              6
+            ],
+            "regret_bound": 29.083809523809535,
+            "seconds": 0.09976048600037757,
+            "solver_seconds": 0.02650132899725577
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 31.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.08293710199905036,
+            "solver_seconds": 0.030007703997398494
+          },
+          "interval_500": {
+            "calls": 108,
+            "auxiliary": 1,
+            "gain": 31.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.2501566449991515,
+            "solver_seconds": 0.8044079159935791
+          },
+          "reuse_500": {
+            "calls": 67,
+            "auxiliary": 1,
+            "gain": 31.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.0975641590011946,
+            "solver_seconds": 0.5186580869994941
+          },
+          "transfer_500": {
+            "calls": 67,
+            "auxiliary": 1,
+            "gain": 31.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.0863442850004503,
+            "solver_seconds": 0.5149400769969361
+          },
+          "multi_500": {
+            "calls": 15,
+            "auxiliary": 12,
+            "gain": 31.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.3171957600006863,
+            "solver_seconds": 0.13017560000298545
+          },
+          "tiered_500": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 31.5,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.07915310099997441,
+            "solver_seconds": 0.02885219100062386
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed99",
+        "baseline": 408.0,
+        "optimum": 45.5,
+        "integrated": {
+          "indices": [
+            5,
+            7
+          ],
+          "gain": 45.5,
+          "calls": 1,
+          "bound": 362.5,
+          "objective": 362.5,
+          "nodes": 1,
+          "seconds": 0.013781838000795688,
+          "solver_seconds": 0.00789178000013635
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 49.38492063492063,
+            "seconds": 0.0529731790011283,
+            "solver_seconds": 0.02251023700046062
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 49.38492063492063,
+            "seconds": 0.0670101750001777,
+            "solver_seconds": 0.02194858900111285
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 49.38492063492063,
+            "seconds": 0.06950071800019941,
+            "solver_seconds": 0.025205697002093075
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 45.42460317460318,
+            "seconds": 0.11059193999972194,
+            "solver_seconds": 0.030223927000406547
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.09808290399996622,
+            "solver_seconds": 0.039098081999327405
+          },
+          "interval_500": {
+            "calls": 102,
+            "auxiliary": 1,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.2129854899994825,
+            "solver_seconds": 0.7879605790021742
+          },
+          "reuse_500": {
+            "calls": 60,
+            "auxiliary": 1,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.9709860620005202,
+            "solver_seconds": 0.4627143460074876
+          },
+          "transfer_500": {
+            "calls": 60,
+            "auxiliary": 1,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.9855763589985145,
+            "solver_seconds": 0.4781531449898466
+          },
+          "multi_500": {
+            "calls": 13,
+            "auxiliary": 12,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.29632486300033634,
+            "solver_seconds": 0.12268952100021124
+          },
+          "tiered_500": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 45.5,
+            "indices": [
+              5,
+              7
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.09519541400004528,
+            "solver_seconds": 0.03786174000015308
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed100",
+        "baseline": 381.0,
+        "optimum": 47.0,
+        "integrated": {
+          "indices": [
+            6,
+            8
+          ],
+          "gain": 47.0,
+          "calls": 1,
+          "bound": 334.0,
+          "objective": 334.0,
+          "nodes": 1,
+          "seconds": 0.02450495300035982,
+          "solver_seconds": 0.015900862999842502
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 26.76570048309182,
+            "seconds": 0.04926098499890941,
+            "solver_seconds": 0.016484155001307954
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 15.026570048309203,
+            "seconds": 0.07285702400076843,
+            "solver_seconds": 0.021066985002107685
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 15.026570048309203,
+            "seconds": 0.06904486500025087,
+            "solver_seconds": 0.02073322999967786
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 17.330917874396164,
+            "seconds": 0.09083422699950461,
+            "solver_seconds": 0.016530575998331187
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.07036698199954117,
+            "solver_seconds": 0.019756256999244215
+          },
+          "interval_500": {
+            "calls": 56,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.5731102249992546,
+            "solver_seconds": 0.3200400219993753
+          },
+          "reuse_500": {
+            "calls": 29,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.4906808110008569,
+            "solver_seconds": 0.18670547799956694
+          },
+          "transfer_500": {
+            "calls": 29,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.7461723320011515,
+            "solver_seconds": 0.29331802200067614
+          },
+          "multi_500": {
+            "calls": 8,
+            "auxiliary": 5,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.21037942000111798,
+            "solver_seconds": 0.05292298100175685
+          },
+          "tiered_500": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 47.0,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.08577284999955737,
+            "solver_seconds": 0.026149494000492268
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed101",
+        "baseline": 391.0,
+        "optimum": 49.5,
+        "integrated": {
+          "indices": [
+            2,
+            5
+          ],
+          "gain": 49.5,
+          "calls": 1,
+          "bound": 341.5,
+          "objective": 341.5,
+          "nodes": 1,
+          "seconds": 0.025879156000883086,
+          "solver_seconds": 0.020008975001474028
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              8
+            ],
+            "regret_bound": 55.80250000000002,
+            "seconds": 0.08189189699987764,
+            "solver_seconds": 0.04501602799973625
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              8
+            ],
+            "regret_bound": 55.335833333333355,
+            "seconds": 0.10183001299992611,
+            "solver_seconds": 0.0378040699979465
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 37.5,
+            "indices": [
+              5,
+              8
+            ],
+            "regret_bound": 55.335833333333355,
+            "seconds": 0.14254821599934075,
+            "solver_seconds": 0.05631026899936842
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 42.0,
+            "indices": [
+              2,
+              4
+            ],
+            "regret_bound": 36.55250000000002,
+            "seconds": 0.11688775000038731,
+            "solver_seconds": 0.026542535999396932
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 49.5,
+            "indices": [
+              2,
+              5
+            ],
+            "regret_bound": 6.0,
+            "seconds": 0.09932144099911966,
+            "solver_seconds": 0.03100871100104996
+          },
+          "interval_500": {
+            "calls": 102,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              2,
+              5
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.5316014820000419,
+            "solver_seconds": 1.0099776000006386
+          },
+          "reuse_500": {
+            "calls": 53,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              2,
+              5
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.9043750679993536,
+            "solver_seconds": 0.4201648469934298
+          },
+          "transfer_500": {
+            "calls": 53,
+            "auxiliary": 1,
+            "gain": 49.5,
+            "indices": [
+              2,
+              5
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.8831517369999347,
+            "solver_seconds": 0.4069005829969683
+          },
+          "multi_500": {
+            "calls": 19,
+            "auxiliary": 12,
+            "gain": 49.5,
+            "indices": [
+              2,
+              5
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.387263893000636,
+            "solver_seconds": 0.15378061999763304
+          },
+          "tiered_500": {
+            "calls": 14,
+            "auxiliary": 3,
+            "gain": 49.5,
+            "indices": [
+              2,
+              5
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.2829427239994402,
+            "solver_seconds": 0.1174137520029035
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed102",
+        "baseline": 407.0,
+        "optimum": 44.0,
+        "integrated": {
+          "indices": [
+            6,
+            9
+          ],
+          "gain": 44.0,
+          "calls": 1,
+          "bound": 363.0,
+          "objective": 363.0,
+          "nodes": 1,
+          "seconds": 0.026846015000046464,
+          "solver_seconds": 0.021428319001643104
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 44.30976337903583,
+            "seconds": 0.056213764000858646,
+            "solver_seconds": 0.02601213900197763
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 44.30976337903583,
+            "seconds": 0.0693573810003727,
+            "solver_seconds": 0.023345213003267418
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 44.30976337903583,
+            "seconds": 0.07382913099900179,
+            "solver_seconds": 0.026100246997884824
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 37.968854288126735,
+            "seconds": 0.10166337200098496,
+            "solver_seconds": 0.029198397998698056
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 3.5,
+            "seconds": 0.10978179600169824,
+            "solver_seconds": 0.053679184000429814
+          },
+          "interval_500": {
+            "calls": 103,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.983703924999645,
+            "solver_seconds": 1.504449204008779
+          },
+          "reuse_500": {
+            "calls": 62,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.411541588999171,
+            "solver_seconds": 0.8620192800008226
+          },
+          "transfer_500": {
+            "calls": 62,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.373178084000756,
+            "solver_seconds": 0.8482132909975917
+          },
+          "multi_500": {
+            "calls": 33,
+            "auxiliary": 12,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.6994543879991397,
+            "solver_seconds": 0.31912379799723567
+          },
+          "tiered_500": {
+            "calls": 5,
+            "auxiliary": 3,
+            "gain": 44.0,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.13048005000018748,
+            "solver_seconds": 0.06494401400050265
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed103",
+        "baseline": 258.0,
+        "optimum": 39.5,
+        "integrated": {
+          "indices": [
+            7,
+            8
+          ],
+          "gain": 39.5,
+          "calls": 1,
+          "bound": 218.5,
+          "objective": 218.5,
+          "nodes": 1,
+          "seconds": 0.045050011000057566,
+          "solver_seconds": 0.03904736200092884
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 28.720289855072465,
+            "seconds": 0.06907875900105864,
+            "solver_seconds": 0.03786096700059716
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 26.753623188405797,
+            "seconds": 0.08848281599966867,
+            "solver_seconds": 0.03690456599906611
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 26.753623188405797,
+            "seconds": 0.08641940599954978,
+            "solver_seconds": 0.039376006003294606
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 22.586956521739133,
+            "seconds": 0.11722674900011043,
+            "solver_seconds": 0.04130856200026756
+          },
+          "tiered_4": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.07390807699994184,
+            "solver_seconds": 0.03251963799993973
+          },
+          "interval_500": {
+            "calls": 103,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.7878968679997342,
+            "solver_seconds": 1.3403866389871837
+          },
+          "reuse_500": {
+            "calls": 62,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.363864087001275,
+            "solver_seconds": 0.82959344500523
+          },
+          "transfer_500": {
+            "calls": 62,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.3938861090009596,
+            "solver_seconds": 0.849509172992839
+          },
+          "multi_500": {
+            "calls": 14,
+            "auxiliary": 12,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.35874608700032695,
+            "solver_seconds": 0.17346226499830664
+          },
+          "tiered_500": {
+            "calls": 3,
+            "auxiliary": 1,
+            "gain": 39.5,
+            "indices": [
+              7,
+              8
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.08116503399833164,
+            "solver_seconds": 0.03358294000099704
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed104",
+        "baseline": 393.0,
+        "optimum": 47.5,
+        "integrated": {
+          "indices": [
+            6,
+            9
+          ],
+          "gain": 47.499999999999886,
+          "calls": 1,
+          "bound": 345.50000000000017,
+          "objective": 345.5000000000001,
+          "nodes": 0,
+          "seconds": 0.03229625600033614,
+          "solver_seconds": 0.026521530000536586
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              4,
+              9
+            ],
+            "regret_bound": 34.22307692307693,
+            "seconds": 0.054202176001126645,
+            "solver_seconds": 0.023925940000481205
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              4,
+              9
+            ],
+            "regret_bound": 30.22307692307693,
+            "seconds": 0.07158239199998206,
+            "solver_seconds": 0.025480546000835602
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 44.0,
+            "indices": [
+              4,
+              9
+            ],
+            "regret_bound": 30.22307692307693,
+            "seconds": 0.06953394900119747,
+            "solver_seconds": 0.023653219001062098
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 37.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 36.22307692307693,
+            "seconds": 0.10202154599937785,
+            "solver_seconds": 0.026873030999922776
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 37.5,
+            "indices": [
+              6,
+              8
+            ],
+            "regret_bound": 10.0,
+            "seconds": 0.09592670400161296,
+            "solver_seconds": 0.03822315899924433
+          },
+          "interval_500": {
+            "calls": 94,
+            "auxiliary": 1,
+            "gain": 47.5,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 2.9139642720001575,
+            "solver_seconds": 2.1779413939966616
+          },
+          "reuse_500": {
+            "calls": 60,
+            "auxiliary": 1,
+            "gain": 47.5,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.6383399859987549,
+            "solver_seconds": 0.9570378800017352
+          },
+          "transfer_500": {
+            "calls": 60,
+            "auxiliary": 1,
+            "gain": 47.5,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.4045966710000357,
+            "solver_seconds": 0.8393830519926269
+          },
+          "multi_500": {
+            "calls": 14,
+            "auxiliary": 12,
+            "gain": 47.5,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.3582378499995684,
+            "solver_seconds": 0.14662969900018652
+          },
+          "tiered_500": {
+            "calls": 5,
+            "auxiliary": 3,
+            "gain": 47.5,
+            "indices": [
+              6,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.13527830599923618,
+            "solver_seconds": 0.056696942998314626
+          }
+        }
+      },
+      {
+        "name": "seeded_facility_5x12_seed105",
+        "baseline": 427.0,
+        "optimum": 39.0,
+        "integrated": {
+          "indices": [
+            5,
+            9
+          ],
+          "gain": 39.0,
+          "calls": 1,
+          "bound": 388.0,
+          "objective": 388.0,
+          "nodes": 1,
+          "seconds": 0.050438997999663115,
+          "solver_seconds": 0.04525370499868586
+        },
+        "trials": {
+          "interval_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 44.46491228070178,
+            "seconds": 0.09814249900045979,
+            "solver_seconds": 0.0494283429979987
+          },
+          "reuse_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 43.06015037593987,
+            "seconds": 0.08962652099944535,
+            "solver_seconds": 0.04241310500219697
+          },
+          "transfer_4": {
+            "calls": 4,
+            "auxiliary": 1,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 43.06015037593987,
+            "seconds": 0.08977893500014034,
+            "solver_seconds": 0.04119974799687043
+          },
+          "multi_4": {
+            "calls": 4,
+            "auxiliary": 3,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 42.84586466165416,
+            "seconds": 0.12718898499952047,
+            "solver_seconds": 0.03591495700311498
+          },
+          "tiered_4": {
+            "calls": 4,
+            "auxiliary": 2,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 5.5,
+            "seconds": 0.14783763299965358,
+            "solver_seconds": 0.07098340700031258
+          },
+          "interval_500": {
+            "calls": 105,
+            "auxiliary": 1,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 2.024880614999347,
+            "solver_seconds": 1.5131660320057563
+          },
+          "reuse_500": {
+            "calls": 63,
+            "auxiliary": 1,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.489385302998926,
+            "solver_seconds": 0.8997857890080923
+          },
+          "transfer_500": {
+            "calls": 63,
+            "auxiliary": 1,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 1.4499470650007424,
+            "solver_seconds": 0.8827979000125197
+          },
+          "multi_500": {
+            "calls": 31,
+            "auxiliary": 12,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.705052142000568,
+            "solver_seconds": 0.3625381890014978
+          },
+          "tiered_500": {
+            "calls": 8,
+            "auxiliary": 2,
+            "gain": 39.0,
+            "indices": [
+              5,
+              9
+            ],
+            "regret_bound": 0.0,
+            "seconds": 0.2294347300012305,
+            "solver_seconds": 0.12341121500321606
+          }
+        }
+      }
+    ]
+  },
+  "all_passed": true
+}

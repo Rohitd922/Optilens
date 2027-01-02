@@ -8,7 +8,8 @@ choose. The original [single-edit planner](planning.md) remains available.
 The default strategy here is `interval`. See [cross-portfolio bounds](transfer.md)
 for the opt-in `reuse` and `transfer` strategies, proofs, a direct MILP
 comparison and the new audit. The original benchmark below is retained
-as the reference.
+as the reference. See [multiple relaxations](multi.md) and
+[ordered capacity levels](tiers.md) for further opt-in strategies.
 
 ## Reproduce the small facility example
 

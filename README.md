@@ -335,6 +335,11 @@ solver budget. The planner reserves one call for an admissible portfolio
 when possible. See the [selection proof and seed 74 walkthrough](docs/multi.md)
 and [31-case audit](benchmarks/multi.json).
 
+For alternatives such as adding two or four units at the same site, use
+`--strategy tiered`. A larger expansion can bound a smaller one while
+the two remain mutually exclusive purchases. See the [proof and worked
+example](docs/tiers.md) and [integrated MILP comparison](benchmarks/tiers.json).
+
 ## 8. Limits and next milestones
 
 - No language model or autonomous agent loop is connected to this engine.
