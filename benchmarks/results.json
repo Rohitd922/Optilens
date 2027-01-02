@@ -1,0 +1,245 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "cases": [
+    {
+      "name": "transportation",
+      "variables": 6,
+      "rows": 5,
+      "nonzeros": 12,
+      "status": "optimal",
+      "objective": 43.0,
+      "reference_objective": 43.0,
+      "feasible_baseline_cost": null,
+      "lp_certificate_verified": true,
+      "mip_best_bound": null,
+      "seconds": 0.004619987000296533,
+      "passed": true
+    },
+    {
+      "name": "facility_location",
+      "variables": 15,
+      "rows": 16,
+      "nonzeros": 36,
+      "status": "optimal",
+      "objective": 24.0,
+      "reference_objective": 24,
+      "feasible_baseline_cost": null,
+      "lp_certificate_verified": null,
+      "mip_best_bound": 24.0,
+      "seconds": 0.003960521999943012,
+      "passed": true
+    },
+    {
+      "name": "capacitated_facility",
+      "variables": 28,
+      "rows": 10,
+      "nonzeros": 52,
+      "status": "optimal",
+      "objective": 87.0,
+      "reference_objective": 87,
+      "feasible_baseline_cost": null,
+      "lp_certificate_verified": null,
+      "mip_best_bound": 87.0,
+      "seconds": 0.004961882000316109,
+      "passed": true
+    },
+    {
+      "name": "lot_sizing",
+      "variables": 12,
+      "rows": 8,
+      "nonzeros": 19,
+      "status": "optimal",
+      "objective": 15.0,
+      "reference_objective": 15,
+      "feasible_baseline_cost": null,
+      "lp_certificate_verified": null,
+      "mip_best_bound": 15.0,
+      "seconds": 0.0046351299997695605,
+      "passed": true
+    },
+    {
+      "name": "seeded_transportation_30x80_seed42",
+      "variables": 2400,
+      "rows": 110,
+      "nonzeros": 4800,
+      "status": "optimal",
+      "objective": 3557.0,
+      "reference_objective": null,
+      "feasible_baseline_cost": 32670.0,
+      "lp_certificate_verified": true,
+      "mip_best_bound": null,
+      "seconds": 0.016302378000546014,
+      "passed": true
+    },
+    {
+      "name": "seeded_facility_8x24_seed17",
+      "variables": 200,
+      "rows": 32,
+      "nonzeros": 392,
+      "status": "optimal",
+      "objective": 539.0,
+      "reference_objective": null,
+      "feasible_baseline_cost": 1122.0,
+      "lp_certificate_verified": null,
+      "mip_best_bound": 539.0,
+      "seconds": 0.024622275000183436,
+      "passed": true
+    }
+  ],
+  "infeasibility": {
+    "structure": {
+      "variables": 6,
+      "rows": 5,
+      "nonzeros": 12,
+      "domains": {
+        "C": 6,
+        "I": 0,
+        "B": 0
+      },
+      "coefficient_range": [
+        1.0,
+        1.0
+      ],
+      "empty_rows": [],
+      "contradictory_empty_rows": [],
+      "unconstrained_columns": []
+    },
+    "solve": {
+      "status": "infeasible",
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "elapsed_seconds": 0.0027869530003954424,
+      "x": null,
+      "objective": null,
+      "feasibility": null,
+      "lp_certificate": null,
+      "best_bound": null,
+      "mip_gap": null,
+      "mip_node_count": null
+    },
+    "conflict": {
+      "status": "infeasible",
+      "items": [
+        {
+          "kind": "row",
+          "name": "supply_0"
+        },
+        {
+          "kind": "row",
+          "name": "supply_1"
+        },
+        {
+          "kind": "row",
+          "name": "demand_0"
+        },
+        {
+          "kind": "row",
+          "name": "demand_1"
+        },
+        {
+          "kind": "row",
+          "name": "demand_2"
+        }
+      ],
+      "solve_calls": 12,
+      "deletion_minimal": true,
+      "unresolved_tests": 0,
+      "note": "Whole-row and explicit-bound deletion filter; domains held fixed. Not necessarily minimum-cardinality."
+    },
+    "row_repair": {
+      "status": "optimal",
+      "weighted_violation": 2.0,
+      "changes": [
+        {
+          "row": "demand_2",
+          "side": "lower",
+          "violation": 2.0,
+          "old_bound": 4.0,
+          "proposed_bound": 2.0,
+          "weight": 1.0
+        }
+      ],
+      "original_candidate": {
+        "ship_0_0": 1.0,
+        "ship_0_1": 4.0,
+        "ship_0_2": 0.0,
+        "ship_1_0": 3.0,
+        "ship_1_1": 0.0,
+        "ship_1_2": 2.0
+      },
+      "original_feasibility": {
+        "feasible": false,
+        "objective": 45.0,
+        "max_row_violation": 2.0,
+        "max_bound_violation": 0.0,
+        "max_integrality_violation": 0.0,
+        "violated_rows": {
+          "demand_2": 2.0
+        },
+        "violated_variables": {},
+        "fractional_variables": {}
+      },
+      "note": "Only selected row sides may be relaxed; variable bounds/domains remain hard. Objective is weighted violation, not original operating cost."
+    }
+  },
+  "unboundedness": {
+    "structure": {
+      "variables": 2,
+      "rows": 1,
+      "nonzeros": 2,
+      "domains": {
+        "C": 2,
+        "I": 0,
+        "B": 0
+      },
+      "coefficient_range": [
+        1.0,
+        1.0
+      ],
+      "empty_rows": [],
+      "contradictory_empty_rows": [],
+      "unconstrained_columns": []
+    },
+    "solve": {
+      "status": "unbounded",
+      "message": "The problem is unbounded. (HiGHS Status 10: model_status is Unbounded; primal_status is Feasible)",
+      "elapsed_seconds": 0.0019572110004446586,
+      "x": null,
+      "objective": null,
+      "feasibility": null,
+      "lp_certificate": null,
+      "best_bound": null,
+      "mip_gap": null,
+      "mip_node_count": null
+    },
+    "unboundedness": {
+      "status": "improving_ray",
+      "base": {
+        "purchase": 0.0,
+        "sales": -0.0
+      },
+      "direction": {
+        "purchase": 1.0,
+        "sales": 1.0
+      },
+      "objective_slope": 3.0,
+      "direction_feasibility": {
+        "feasible": true,
+        "objective": 3.0,
+        "max_row_violation": 0.0,
+        "max_bound_violation": 0.0,
+        "max_integrality_violation": 0.0,
+        "violated_rows": {},
+        "violated_variables": {},
+        "fractional_variables": {}
+      }
+    }
+  },
+  "diagnostics_passed": true,
+  "all_passed": true,
+  "elapsed_seconds": 0.1219926369994937
+}
