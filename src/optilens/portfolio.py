@@ -11,7 +11,7 @@ from pathlib import Path
 from .history import ExperimentHistory, model_id
 from .multi import refine
 from .planner import Intervention, _evaluate, _optimal, _pricing, _record_outcome, _score_set
-from .transfer import envelope_indices, transfer
+from .transfer import Tiers, envelope_indices, transfer
 
 
 def _conflicts(model, edits, conflicts):
@@ -113,8 +113,9 @@ def plan_portfolio(history: ExperimentHistory, baseline_id: int, candidates, *,
     of zero-based input indices in conflicts for additional business exclusions.
     Use strategy="transfer" for adaptive bounds and a shared MIP relaxation,
     or "reuse" for cross-portfolio evidence with the original pricing policy.
-    "multi" adds a maximum-coverage batch of partial relaxations. Its optional
-    max_auxiliary cap counts all new auxiliary calls per invocation.
+    "multi" adds a maximum-coverage batch of partial relaxations.
+    "tiered" also transfers bounds across ordered levels of one cell.
+    Both accept max_auxiliary to cap new auxiliary calls per invocation.
     """
     return _plan(history, baseline_id, list(candidates), implementation_budget,
                  budget, max_size, conflicts, previous=None, strategy=strategy,
@@ -128,13 +129,13 @@ def _resume_portfolio(history, prior, budget):
                  prior.get("strategy", "interval"), prior.get("max_auxiliary"))
 
 
-def _evidence(history, baseline_id, base, model, budget, pools, cached, edits, blocked, strategy):
+def _evidence(history, baseline_id, base, model, budget, pools, cached, edits, blocked, strategy, tiers):
     """Buy at most one auxiliary solve, retaining compatible cached evidence."""
     needs_prices = any(ids not in cached and any(edits[i].kind != "objective" for i in ids)
                        for ids, _ in pools)
     envelope, envelope_run, spent = (), None, 0
-    if strategy in ("transfer", "multi") and model.is_mip:
-        envelope = envelope_indices(pools, edits, blocked)
+    if strategy in ("transfer", "multi", "tiered") and model.is_mip:
+        envelope = envelope_indices(pools, edits, blocked, tiers)
         if envelope:
             child = _apply(model, edits, envelope)
             envelope_run = history.matching_child(baseline_id, model_id(child), base["config"])
@@ -155,11 +156,11 @@ def _evidence(history, baseline_id, base, model, budget, pools, cached, edits, b
 
 def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous, strategy,
           max_auxiliary):
-    if strategy not in ("interval", "reuse", "transfer", "multi"):
-        raise ValueError("strategy must be interval, reuse, transfer or multi")
-    if max_auxiliary is not None and (strategy != "multi" or type(max_auxiliary) is not int
-                                      or max_auxiliary < 0):
-        raise ValueError("max_auxiliary requires multi and a nonnegative integer")
+    if strategy not in ("interval", "reuse", "transfer", "multi", "tiered"):
+        raise ValueError("strategy must be interval, reuse, transfer, multi or tiered")
+    if max_auxiliary is not None and (
+            strategy not in ("multi", "tiered") or type(max_auxiliary) is not int or max_auxiliary < 0):
+        raise ValueError("max_auxiliary requires multi or tiered and a nonnegative integer")
     if type(budget) is not int or budget < 0:
         raise ValueError("budget must be a nonnegative integer")
     if type(size) is not int or size < 0:
@@ -184,9 +185,10 @@ def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous, s
     limit = max(0, budget - 1)
     if max_auxiliary is not None:
         limit = min(limit, max_auxiliary)
+    tiers = Tiers(model, pools, edits) if strategy == "tiered" and model.is_mip else None
     auxiliary, pricing, dual, envelope, envelope_run = _evidence(
         history, baseline_id, base, model, budget if limit else 0, pools, cached,
-        edits, blocked, strategy)
+        edits, blocked, strategy, tiers)
 
     rows = []
     for ids, fee in pools:
@@ -206,16 +208,18 @@ def _plan(history, baseline_id, edits, cap, budget, size, conflicts, previous, s
     on_success = None
     if strategy != "interval":
         def on_success(ids, run):
-            transfer(model, base, edits, rows, ids, run)
+            transfer(model, base, edits, rows, ids, run, tiers)
 
         if envelope_run is not None and _optimal(envelope_run, True):
             on_success(envelope, envelope_run)
         for ids, run in cached.items():
             on_success(ids, run)
-        if strategy == "multi":
+        if tiers is not None:
+            extra["structural_tiers"] = tiers.chains
+        if strategy in ("multi", "tiered"):
             spent, batch = refine(history, base, model, edits, rows, blocked, envelope,
                                   envelope_run, limit - auxiliary,
-                                  lambda ids: _apply(model, edits, ids), on_success)
+                                  lambda ids: _apply(model, edits, ids), on_success, tiers)
             auxiliary += spent
             extra.update(max_auxiliary=max_auxiliary, relaxation_batch=batch)
         for row in rows:

@@ -6,10 +6,10 @@ from math import comb, inf
 
 from .history import model_id
 from .planner import _optimal
-from .transfer import _Witness, structural
+from .transfer import _Witness, covered_edits, structural
 
 
-def _family(model, edits, menu, blocked, envelope, run):
+def _family(model, edits, menu, blocked, envelope, run, tiers):
     """Generate operating models outside the menu, never a conflicting union."""
     if not model.is_mip:
         return []
@@ -21,9 +21,15 @@ def _family(model, edits, menu, blocked, envelope, run):
         witness = _Witness(model, run["result"]["x"])
         groups = set()
         for i in envelope:
-            ids = tuple(j for j in envelope if i != j)
-            if ids and ids not in menu and witness.reprice([edits[j] for j in ids]) is None:
-                groups.add(ids)
+            rest = tuple(j for j in envelope if i != j)
+            alternatives = [rest]
+            if tiers is not None:
+                for level in tiers.weaker(i):
+                    if all((min(level, j), max(level, j)) not in blocked for j in rest):
+                        alternatives.append(tuple(sorted((*rest, level))))
+            for ids in alternatives:
+                if ids and ids not in menu and witness.reprice([edits[j] for j in ids]) is None:
+                    groups.add(ids)
         return sorted(groups)
 
     # If the global union conflicts, grow a compatible union from each
@@ -97,10 +103,10 @@ def _select_groups(coverage, quota):
 
 
 def refine(history, base, model, edits, rows, blocked, envelope, run, quota,
-           make_child, propagate):
+           make_child, propagate, tiers=None):
     """Replay free evidence, select a batch, then stop early when possible."""
     menu = {r["indices"] for r in rows}
-    family = _family(model, edits, menu, blocked, envelope, run)
+    family = _family(model, edits, menu, blocked, envelope, run, tiers)
     parent = base["run_id"]
     cached, available, trace = [], [], []
     for ids in family:
@@ -114,7 +120,7 @@ def refine(history, base, model, edits, rows, blocked, envelope, run, quota,
     floor, targets = _live(rows, edits)
     coverage = {}
     for ids in available:
-        group = frozenset(ids)
+        group = covered_edits(ids, edits, tiers)
         coverage[ids] = {t for t, support in targets.items() if support <= group}
     order, method = _select_groups(coverage, quota)
     spent = 0

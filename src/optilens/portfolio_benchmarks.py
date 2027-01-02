@@ -17,18 +17,24 @@ from .portfolio import plan_portfolio
 from .solver import solve
 
 
-def _oracle(model, choices, baseline):
+def _oracle(model, choices, baseline, *, half_steps=None):
     """Construct benchmark models directly, without calling Intervention.apply."""
+    # Map each optional +2 index to the +4 alternative on the same cell.
+    half_steps = half_steps or {}
     gains, identities = {}, {}
     for size in (1, 2):
         for ids in combinations(range(len(choices)), size):
+            if any(half_steps.get(i) in ids for i in ids):
+                continue
             costs, supply, matrix = model.c.copy(), model.row_upper.copy(), model.A.copy()
             for i in ids:
                 edit = choices[i]
                 if edit.kind == "row_upper":
                     supply[model.row_names.index(edit.name)] += 4
                 elif edit.kind == "coefficient":
-                    matrix[model.row_names.index(edit.name), model.var_names.index(edit.variable)] -= 4
+                    row = model.row_names.index(edit.name)
+                    col = model.var_names.index(edit.variable)
+                    matrix[row, col] -= 2 if i in half_steps else 4
                 elif edit.kind == "objective":
                     costs[model.var_names.index(edit.name)] *= 0.5
                 else:

@@ -61,9 +61,9 @@ def _history_parser(sub):
     portfolio.add_argument("--budget", required=True, type=int, help="New solver calls including pricing")
     portfolio.add_argument("--implementation-budget", required=True, type=float, help="Total fee limit")
     portfolio.add_argument("--max-size", type=int, default=2)
-    portfolio.add_argument("--strategy", choices=("interval", "reuse", "transfer", "multi"), default="interval")
+    portfolio.add_argument("--strategy", choices=("interval", "reuse", "transfer", "multi", "tiered"), default="interval")
     portfolio.add_argument("--max-auxiliary", type=int,
-                           help="Cap new auxiliary calls within the multi strategy budget")
+                           help="Cap new auxiliary calls for multi or tiered")
     portfolio.add_argument("--conflict", nargs=2, type=int, action="append", default=[],
                            metavar=("I", "J"), help="Exclude this pair of zero-based indices, repeatable")
     run = actions.add_parser("run", help="Solve and save a model, optionally as a branch")

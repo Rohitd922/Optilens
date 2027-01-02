@@ -63,6 +63,7 @@ def _integrated(model, edits, conflicts, z):
     joint = integrated_model(model, edits, 2, 2, conflicts)
     result = solve(joint)
     if (result.status != "optimal" or result.best_bound is None or
+            not certify(joint, result.x, _TOL).feasible or
             abs(result.objective - result.best_bound) > _TOL):
         raise RuntimeError(f"integrated solve failed for {model.name}")
     n = model.shape[1]
@@ -125,9 +126,17 @@ def _audit(plan, runs, elapsed, gains, identities):
                 screened=sum(r["state"] == "screened" for r in rows))
 
 
-def case(model, stress=False, *, strategies=("interval", "reuse", "transfer"), budgets=(4, 500)):
+def case(model, stress=False, *, tiers=False, strategies=("interval", "reuse", "transfer"), budgets=(4, 500)):
     edits = [e for e, _ in _alternatives(model)]
     conflicts = []
+    half_steps = {}
+    if tiers:
+        if stress or not any(e.kind == "coefficient" for e in edits):
+            raise ValueError("tier audit expects a regular capacitated facility menu")
+        for i, e in enumerate(edits.copy()):
+            if e.kind == "coefficient":
+                half_steps[len(edits)] = i
+                edits.append(replace(e, value=e.value + 2, cost=0.5))
     if stress:
         edits = [replace(e, cost=(0.5, 1.0, 1.5)[i % 3]) for i, e in enumerate(edits)]
         conflicts = [(i, i + len(edits)//2) for i in range(len(edits)//2)]
@@ -138,7 +147,7 @@ def case(model, stress=False, *, strategies=("interval", "reuse", "transfer"), b
             z, *trial = _run(model, edits, conflicts, k, strategy)
             trials[f"{strategy}_{k}"] = trial
     joint = _integrated(model, edits, conflicts, z)
-    raw, identities = _oracle(model, edits, z)
+    raw, identities = _oracle(model, edits, z, half_steps=half_steps)
     # The original oracle charges one per edit. Undo this before repricing.
     fees = {ids: sum(edits[i].cost for i in ids) for ids in raw}
     gains = {ids: g + len(ids) - fees[ids] for ids, g in raw.items()
@@ -152,7 +161,7 @@ def case(model, stress=False, *, strategies=("interval", "reuse", "transfer"), b
     for key, args in trials.items():
         plan, runs, elapsed = args
         audit = _audit(plan, runs, elapsed, gains, identities)
-        if plan["strategy"] == "multi":
+        if plan["strategy"] in ("multi", "tiered"):
             batch = plan["relaxation_batch"]
             executed = [s for s in batch["steps"] if s["run_id"] is not None]
             auxiliary = [plan["envelope_run_id"]]
@@ -161,6 +170,14 @@ def case(model, stress=False, *, strategies=("interval", "reuse", "transfer"), b
             auxiliary.extend(s["run_id"] for s in executed)
             ids = [i for i in auxiliary if i is not None]
             queried = {r["run_id"] for r in plan["candidates"] if r["state"] == "evaluated"}
+            groups = [(s["indices"], s["run_id"]) for s in executed]
+            if plan["envelope_run_id"] is not None:
+                groups.append((plan["envelope_indices"], plan["envelope_run_id"]))
+            blocked = _conflicts(model, edits, conflicts)
+            for group, rid in groups:
+                if (tuple(group) in gains or any(i in group and j in group for i, j in blocked)
+                        or runs[rid]["model_id"] != model_id(_apply(model, edits, group))):
+                    raise RuntimeError("invalid auxiliary model")
             if (len(set(ids)) != len(ids) or set(ids) != runs.keys() - queried
                     or len(ids) != plan["auxiliary_calls"] or len(ids) > max(0, plan["budget"] - 1)
                     or batch["planned_coverage"] > batch["targets"]

@@ -10,10 +10,50 @@ def structural(ids, edits):
     return frozenset(i for i in ids if edits[i].kind != "objective")
 
 
-def envelope_indices(pools, edits, blocked):
+class Tiers:
+    """Order admissible structural assignments to each cell, weakest first.
+
+    Construct after _conflicts validates each edit against the baseline.
+    A coefficient on an upper-bounded row relaxes downwards, and one on
+    a lower-bounded row relaxes upwards. Compare endpoints without subtracting.
+    """
+
+    def __init__(self, model, pools, edits):
+        cells = {}
+        for i in sorted({i for ids, _ in pools for i in structural(ids, edits)}):
+            e = edits[i]
+            cells.setdefault((e.kind, e.name, e.variable), []).append(i)
+        self.chains = []
+        self.position = {}
+        for (kind, name, _), chain in cells.items():
+            decreasing = kind.endswith("_lower")
+            if kind == "coefficient":
+                decreasing = model.row_lower[model.row_names.index(name)] == -inf
+            chain.sort(key=lambda i: edits[i].value, reverse=decreasing)
+            self.chains.append(chain)
+            for rank, i in enumerate(chain):
+                self.position[i] = chain, rank
+
+    def weaker(self, i):
+        chain, rank = self.position[i]
+        return chain[:rank]
+
+
+def covered_edits(ids, edits, tiers):
+    """Return implied structural edits for containment only, never for application."""
+    support = structural(ids, edits)
+    if tiers is None:
+        return support
+    return support.union(*(tiers.weaker(i) for i in support))
+
+
+def envelope_indices(pools, edits, blocked, tiers=None):
     """Use only jointly compatible structural edits. Never buy a duplicate query."""
     menu = {ids for ids, _ in pools}
-    union = tuple(sorted({i for ids in menu for i in structural(ids, edits)}))
+    if tiers is None:
+        union = tuple(sorted({i for ids in menu for i in structural(ids, edits)}))
+    else:
+        union = tuple(sorted(chain[-1] for chain in tiers.chains))
     if union in menu or any(a in union and b in union for a, b in blocked):
         return ()
     return union
@@ -89,7 +129,7 @@ class _Witness:
         return None if bad else value
 
 
-def transfer(model, base, edits, rows, ids, run):
+def transfer(model, base, edits, rows, ids, run, tiers=None):
     """Intersect unresolved intervals with one verified source's evidence."""
     targets = [r for r in rows if r["net_gain"] is None]
     if not targets:
@@ -99,7 +139,7 @@ def transfer(model, base, edits, rows, ids, run):
     witness = _Witness(model, result["x"])
     dual = None if model.is_mip else _DualBound(model, result["lp_certificate"])
     source = _objective(model, edits, ids)
-    structure = structural(ids, edits)
+    structure = covered_edits(ids, edits, tiers)
     for row in targets:
         target = row["indices"]
         selected = [edits[i] for i in target]
