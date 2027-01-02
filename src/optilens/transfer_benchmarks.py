@@ -125,7 +125,7 @@ def _audit(plan, runs, elapsed, gains, identities):
                 screened=sum(r["state"] == "screened" for r in rows))
 
 
-def case(model, stress=False):
+def case(model, stress=False, *, strategies=("interval", "reuse", "transfer"), budgets=(4, 500)):
     edits = [e for e, _ in _alternatives(model)]
     conflicts = []
     if stress:
@@ -133,8 +133,8 @@ def case(model, stress=False):
         conflicts = [(i, i + len(edits)//2) for i in range(len(edits)//2)]
     # All policies use fresh histories. Run the oracle last, outside all budgets.
     trials = {}
-    for k in (4, 500):
-        for strategy in ("interval", "reuse", "transfer"):
+    for k in budgets:
+        for strategy in strategies:
             z, *trial = _run(model, edits, conflicts, k, strategy)
             trials[f"{strategy}_{k}"] = trial
     joint = _integrated(model, edits, conflicts, z)
@@ -148,9 +148,33 @@ def case(model, stress=False):
             abs(gains.get(joint["indices"], 0.0) - joint["gain"]) > _TOL or
             (joint["indices"] and joint["indices"] not in gains)):
         raise RuntimeError(f"integrated mismatch for {model.name}")
+    audits = {}
+    for key, args in trials.items():
+        plan, runs, elapsed = args
+        audit = _audit(plan, runs, elapsed, gains, identities)
+        if plan["strategy"] == "multi":
+            batch = plan["relaxation_batch"]
+            executed = [s for s in batch["steps"] if s["run_id"] is not None]
+            auxiliary = [plan["envelope_run_id"]]
+            if model.is_mip:
+                auxiliary.append(plan["pricing_run_id"])
+            auxiliary.extend(s["run_id"] for s in executed)
+            ids = [i for i in auxiliary if i is not None]
+            queried = {r["run_id"] for r in plan["candidates"] if r["state"] == "evaluated"}
+            if (len(set(ids)) != len(ids) or set(ids) != runs.keys() - queried
+                    or len(ids) != plan["auxiliary_calls"] or len(ids) > max(0, plan["budget"] - 1)
+                    or batch["planned_coverage"] > batch["targets"]
+                    or any(tuple(s["indices"]) in gains or s["status"] != "optimal"
+                           for s in executed)):
+                raise RuntimeError("invalid auxiliary accounting")
+            audit.update(partial_calls=len(executed), method=batch["method"],
+                         planned_coverage=batch["planned_coverage"], targets=batch["targets"])
+            if key == "multi_4" and executed:
+                audit["trace"] = executed
+        audits[key] = audit
     return dict(name=model.name, stress=stress, baseline=z, oracle_gain=optimum,
                 oracle_calls=len(raw), admissible=len(gains), integrated=joint,
-                trials={key: _audit(*args, gains, identities) for key, args in trials.items()})
+                trials=audits)
 
 
 def run():

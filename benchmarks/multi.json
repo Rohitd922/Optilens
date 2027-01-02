@@ -1,0 +1,4447 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tolerance": 1e-06,
+  "implementation_budget": 2,
+  "max_size": 2,
+  "oracle_calls": 2031,
+  "admissible": 1631,
+  "overall": {
+    "transfer_3": {
+      "calls": 80,
+      "auxiliary": 28,
+      "partial": 0,
+      "hits": 23,
+      "certified": 13,
+      "total_regret": 37.0,
+      "seconds": 1.8055427770001415
+    },
+    "multi_3": {
+      "calls": 80,
+      "auxiliary": 39,
+      "partial": 11,
+      "hits": 23,
+      "certified": 14,
+      "total_regret": 38.5,
+      "seconds": 1.6800184030000764
+    },
+    "transfer_4": {
+      "calls": 98,
+      "auxiliary": 28,
+      "partial": 0,
+      "hits": 26,
+      "certified": 19,
+      "total_regret": 31.5,
+      "seconds": 1.9384704599998486
+    },
+    "multi_4": {
+      "calls": 97,
+      "auxiliary": 47,
+      "partial": 19,
+      "hits": 25,
+      "certified": 23,
+      "total_regret": 14.0,
+      "seconds": 2.0149383340000213
+    },
+    "transfer_500": {
+      "calls": 155,
+      "auxiliary": 28,
+      "partial": 0,
+      "hits": 31,
+      "certified": 31,
+      "total_regret": 0.0,
+      "seconds": 2.847351503999846
+    },
+    "multi_500": {
+      "calls": 126,
+      "auxiliary": 47,
+      "partial": 19,
+      "hits": 31,
+      "certified": 31,
+      "total_regret": 0.0,
+      "seconds": 2.598090742999773
+    },
+    "integrated": {
+      "calls": 31,
+      "hits": 31,
+      "certified": 31,
+      "seconds": 0.6476611780001349
+    }
+  },
+  "original": {
+    "transfer_3": {
+      "calls": 10,
+      "auxiliary": 3,
+      "partial": 0,
+      "hits": 6,
+      "certified": 5,
+      "total_regret": 0.0,
+      "seconds": 0.6206233629999929
+    },
+    "multi_3": {
+      "calls": 10,
+      "auxiliary": 3,
+      "partial": 0,
+      "hits": 6,
+      "certified": 5,
+      "total_regret": 0.0,
+      "seconds": 0.46458400200009464
+    },
+    "transfer_4": {
+      "calls": 11,
+      "auxiliary": 3,
+      "partial": 0,
+      "hits": 6,
+      "certified": 6,
+      "total_regret": 0.0,
+      "seconds": 0.49674179099997673
+    },
+    "multi_4": {
+      "calls": 11,
+      "auxiliary": 3,
+      "partial": 0,
+      "hits": 6,
+      "certified": 6,
+      "total_regret": 0.0,
+      "seconds": 0.5042395239999564
+    },
+    "transfer_500": {
+      "calls": 11,
+      "auxiliary": 3,
+      "partial": 0,
+      "hits": 6,
+      "certified": 6,
+      "total_regret": 0.0,
+      "seconds": 0.49322770499998114
+    },
+    "multi_500": {
+      "calls": 11,
+      "auxiliary": 3,
+      "partial": 0,
+      "hits": 6,
+      "certified": 6,
+      "total_regret": 0.0,
+      "seconds": 0.5056519129999515
+    },
+    "integrated": {
+      "calls": 6,
+      "hits": 6,
+      "certified": 6,
+      "seconds": 0.12369823099993482
+    }
+  },
+  "seeds_71_75": {
+    "transfer_3": {
+      "calls": 12,
+      "auxiliary": 5,
+      "partial": 0,
+      "hits": 4,
+      "certified": 4,
+      "total_regret": 12.5,
+      "seconds": 0.18596563900001684
+    },
+    "multi_3": {
+      "calls": 12,
+      "auxiliary": 6,
+      "partial": 1,
+      "hits": 4,
+      "certified": 4,
+      "total_regret": 12.5,
+      "seconds": 0.21351963300008947
+    },
+    "transfer_4": {
+      "calls": 13,
+      "auxiliary": 5,
+      "partial": 0,
+      "hits": 4,
+      "certified": 4,
+      "total_regret": 12.5,
+      "seconds": 0.18724517999993395
+    },
+    "multi_4": {
+      "calls": 13,
+      "auxiliary": 7,
+      "partial": 2,
+      "hits": 5,
+      "certified": 5,
+      "total_regret": 0.0,
+      "seconds": 0.23356822099998453
+    },
+    "transfer_500": {
+      "calls": 17,
+      "auxiliary": 5,
+      "partial": 0,
+      "hits": 5,
+      "certified": 5,
+      "total_regret": 0.0,
+      "seconds": 0.23739224099995226
+    },
+    "multi_500": {
+      "calls": 13,
+      "auxiliary": 7,
+      "partial": 2,
+      "hits": 5,
+      "certified": 5,
+      "total_regret": 0.0,
+      "seconds": 0.22600884799987853
+    },
+    "integrated": {
+      "calls": 5,
+      "hits": 5,
+      "certified": 5,
+      "seconds": 0.09647540299994262
+    }
+  },
+  "seeds_76_95": {
+    "transfer_3": {
+      "calls": 58,
+      "auxiliary": 20,
+      "partial": 0,
+      "hits": 13,
+      "certified": 4,
+      "total_regret": 24.5,
+      "seconds": 0.9989537750001318
+    },
+    "multi_3": {
+      "calls": 58,
+      "auxiliary": 30,
+      "partial": 10,
+      "hits": 13,
+      "certified": 5,
+      "total_regret": 26.0,
+      "seconds": 1.0019147679998923
+    },
+    "transfer_4": {
+      "calls": 74,
+      "auxiliary": 20,
+      "partial": 0,
+      "hits": 16,
+      "certified": 9,
+      "total_regret": 19.0,
+      "seconds": 1.254483488999938
+    },
+    "multi_4": {
+      "calls": 73,
+      "auxiliary": 37,
+      "partial": 17,
+      "hits": 14,
+      "certified": 12,
+      "total_regret": 14.0,
+      "seconds": 1.2771305890000804
+    },
+    "transfer_500": {
+      "calls": 127,
+      "auxiliary": 20,
+      "partial": 0,
+      "hits": 20,
+      "certified": 20,
+      "total_regret": 0.0,
+      "seconds": 2.1167315579999126
+    },
+    "multi_500": {
+      "calls": 102,
+      "auxiliary": 37,
+      "partial": 17,
+      "hits": 20,
+      "certified": 20,
+      "total_regret": 0.0,
+      "seconds": 1.8664299819999428
+    },
+    "integrated": {
+      "calls": 20,
+      "hits": 20,
+      "certified": 20,
+      "seconds": 0.42748754400025746
+    }
+  },
+  "cases": [
+    {
+      "name": "transportation",
+      "stress": false,
+      "baseline": 43.0,
+      "oracle_gain": 2.0,
+      "oracle_calls": 3,
+      "admissible": 3,
+      "integrated": {
+        "indices": [
+          0
+        ],
+        "gain": 2.0,
+        "calls": 1,
+        "bound": 41.0,
+        "objective": 41.0,
+        "nodes": 1,
+        "seconds": 0.00456134099999872,
+        "solver_seconds": 0.002844320000008338
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 2.0,
+          "indices": [
+            0
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.006889048000005005,
+          "solver_seconds": 0.0021524930000396125,
+          "screened": 2
+        },
+        "multi_3": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 2.0,
+          "indices": [
+            0
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.007703482000010808,
+          "solver_seconds": 0.002746573000024455,
+          "screened": 2,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 2
+        },
+        "transfer_4": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 2.0,
+          "indices": [
+            0
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.009754955999994763,
+          "solver_seconds": 0.004125487000010253,
+          "screened": 2
+        },
+        "multi_4": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 2.0,
+          "indices": [
+            0
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.007833210000001145,
+          "solver_seconds": 0.003047298000012688,
+          "screened": 2,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 2
+        },
+        "transfer_500": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 2.0,
+          "indices": [
+            0
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0059477430000356435,
+          "solver_seconds": 0.002251293000028909,
+          "screened": 2
+        },
+        "multi_500": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 2.0,
+          "indices": [
+            0
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.007441848999974354,
+          "solver_seconds": 0.002796858000010616,
+          "screened": 2,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 2
+        }
+      }
+    },
+    {
+      "name": "facility_location",
+      "stress": false,
+      "baseline": 24.0,
+      "oracle_gain": 3.0,
+      "oracle_calls": 6,
+      "admissible": 6,
+      "integrated": {
+        "indices": [
+          2
+        ],
+        "gain": 3.0,
+        "calls": 1,
+        "bound": 21.0,
+        "objective": 21.0,
+        "nodes": 1,
+        "seconds": 0.005208005999975285,
+        "solver_seconds": 0.0033945479999601957
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 3.0,
+          "indices": [
+            2
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.03190634999998565,
+          "solver_seconds": 0.010267977000012252,
+          "screened": 3
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 3.0,
+          "indices": [
+            2
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.01778270700003759,
+          "solver_seconds": 0.006661000000008244,
+          "screened": 3,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 3.0,
+          "indices": [
+            2
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.024266451000016787,
+          "solver_seconds": 0.009190846999956648,
+          "screened": 3
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 3.0,
+          "indices": [
+            2
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.028148120999958337,
+          "solver_seconds": 0.008575175999965268,
+          "screened": 3,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 3.0,
+          "indices": [
+            2
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.025715976999947543,
+          "solver_seconds": 0.011388400999919668,
+          "screened": 3
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 3.0,
+          "indices": [
+            2
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03744871699996111,
+          "solver_seconds": 0.0086386659999107,
+          "screened": 3,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "capacitated_facility",
+      "stress": false,
+      "baseline": 87.0,
+      "oracle_gain": 19.5,
+      "oracle_calls": 36,
+      "admissible": 36,
+      "integrated": {
+        "indices": [
+          3,
+          7
+        ],
+        "gain": 19.5,
+        "calls": 1,
+        "bound": 67.5,
+        "objective": 67.5,
+        "nodes": 1,
+        "seconds": 0.00828366799999003,
+        "solver_seconds": 0.005602651000003789
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 19.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.024019422000037594,
+          "solver_seconds": 0.005578398000011475,
+          "screened": 35
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 19.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0392416490000187,
+          "solver_seconds": 0.009862426999973195,
+          "screened": 35,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 19.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.024218874999974105,
+          "solver_seconds": 0.006110159999991538,
+          "screened": 35
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 19.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.023999974999981077,
+          "solver_seconds": 0.006495175999930325,
+          "screened": 35,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 19.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.030114151000020684,
+          "solver_seconds": 0.009258982000005744,
+          "screened": 35
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 19.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.029319773999986865,
+          "solver_seconds": 0.008295155999974213,
+          "screened": 35,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "lot_sizing",
+      "stress": false,
+      "baseline": 15.0,
+      "oracle_gain": 3.0,
+      "oracle_calls": 10,
+      "admissible": 10,
+      "integrated": {
+        "indices": [
+          0,
+          3
+        ],
+        "gain": 3.0,
+        "calls": 1,
+        "bound": 12.0,
+        "objective": 12.0,
+        "nodes": 1,
+        "seconds": 0.0058197500000005675,
+        "solver_seconds": 0.0041521219999935965
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 3.0,
+          "indices": [
+            0,
+            3
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.017664220999961344,
+          "solver_seconds": 0.007289923000030285,
+          "screened": 9
+        },
+        "multi_3": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 3.0,
+          "indices": [
+            0,
+            3
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.014203415999986646,
+          "solver_seconds": 0.004003492999970604,
+          "screened": 9,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 3.0,
+          "indices": [
+            0,
+            3
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.020674471000006633,
+          "solver_seconds": 0.009589746000017385,
+          "screened": 9
+        },
+        "multi_4": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 3.0,
+          "indices": [
+            0,
+            3
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.02005556400001751,
+          "solver_seconds": 0.004788042999962272,
+          "screened": 9,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 3.0,
+          "indices": [
+            0,
+            3
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.011333745999991152,
+          "solver_seconds": 0.0036683890000404062,
+          "screened": 9
+        },
+        "multi_500": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 3.0,
+          "indices": [
+            0,
+            3
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.015238511000006838,
+          "solver_seconds": 0.005239243999994869,
+          "screened": 9,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_transportation_30x80_seed42",
+      "stress": false,
+      "baseline": 3557.0,
+      "oracle_gain": 22.0,
+      "oracle_calls": 465,
+      "admissible": 465,
+      "integrated": {
+        "indices": [
+          9,
+          26
+        ],
+        "gain": 22.0,
+        "calls": 1,
+        "bound": 3535.0,
+        "objective": 3535.0,
+        "nodes": 1,
+        "seconds": 0.06839084799997863,
+        "solver_seconds": 0.024826919000020098
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 22.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.4376530850000222,
+          "solver_seconds": 0.03597603599996546,
+          "screened": 464
+        },
+        "multi_3": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 22.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.28223899700003585,
+          "solver_seconds": 0.018847166999989895,
+          "screened": 464,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 329
+        },
+        "transfer_4": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 22.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.30262268699999595,
+          "solver_seconds": 0.019854066999982933,
+          "screened": 464
+        },
+        "multi_4": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 22.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.3075492479999866,
+          "solver_seconds": 0.01928002900001502,
+          "screened": 464,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 329
+        },
+        "transfer_500": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 22.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.2707853069999828,
+          "solver_seconds": 0.028737711999951898,
+          "screened": 464
+        },
+        "multi_500": {
+          "calls": 1,
+          "auxiliary": 0,
+          "gain": 22.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.2997903550000274,
+          "solver_seconds": 0.017370384000003014,
+          "screened": 464,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 329
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_8x24_seed17",
+      "stress": false,
+      "baseline": 539.0,
+      "oracle_gain": 49.5,
+      "oracle_calls": 136,
+      "admissible": 136,
+      "integrated": {
+        "indices": [
+          11,
+          13
+        ],
+        "gain": 49.5,
+        "calls": 1,
+        "bound": 489.5,
+        "objective": 489.5,
+        "nodes": 1,
+        "seconds": 0.03143461799999159,
+        "solver_seconds": 0.021880893999991713
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 49.5,
+          "indices": [
+            11,
+            13
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.10249123699998108,
+          "solver_seconds": 0.0556212710000068,
+          "screened": 135
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 49.5,
+          "indices": [
+            11,
+            13
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.10341375100000505,
+          "solver_seconds": 0.055974250000019765,
+          "screened": 135,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 49.5,
+          "indices": [
+            11,
+            13
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.11520435099998849,
+          "solver_seconds": 0.06118934599999193,
+          "screened": 135
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 49.5,
+          "indices": [
+            11,
+            13
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.11665340600001173,
+          "solver_seconds": 0.059754561000033846,
+          "screened": 135,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 49.5,
+          "indices": [
+            11,
+            13
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.1493307810000033,
+          "solver_seconds": 0.08764919300000429,
+          "screened": 135
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 49.5,
+          "indices": [
+            11,
+            13
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.11641270699999495,
+          "solver_seconds": 0.06134055999996235,
+          "screened": 135,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed71",
+      "stress": true,
+      "baseline": 320.0,
+      "oracle_gain": 37.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          5,
+          9
+        ],
+        "gain": 37.5,
+        "calls": 1,
+        "bound": 282.5,
+        "objective": 282.5,
+        "nodes": 1,
+        "seconds": 0.014054956999984825,
+        "solver_seconds": 0.007890554000027805
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04439383999999791,
+          "solver_seconds": 0.01621612000008099,
+          "screened": 37
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04928354300000137,
+          "solver_seconds": 0.015501540999991903,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04588346299999557,
+          "solver_seconds": 0.017501413999980286,
+          "screened": 37
+        },
+        "multi_4": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0409150749999867,
+          "solver_seconds": 0.016636028000050374,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03631532800000059,
+          "solver_seconds": 0.014690578999932313,
+          "screened": 37
+        },
+        "multi_500": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05889486499995655,
+          "solver_seconds": 0.024797212999999374,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed72",
+      "stress": true,
+      "baseline": 323.0,
+      "oracle_gain": 42.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          7
+        ],
+        "gain": 42.5,
+        "calls": 1,
+        "bound": 280.5,
+        "objective": 280.5,
+        "nodes": 1,
+        "seconds": 0.029828364999957557,
+        "solver_seconds": 0.02436019499998565
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03547434099999691,
+          "solver_seconds": 0.015977956999961407,
+          "screened": 38
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04859322100003283,
+          "solver_seconds": 0.018818076000002293,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.035018084000000727,
+          "solver_seconds": 0.016344824999976026,
+          "screened": 38
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04833677300001682,
+          "solver_seconds": 0.021128433000058067,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04090776300000698,
+          "solver_seconds": 0.019750869999995757,
+          "screened": 38
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.033885569000005944,
+          "solver_seconds": 0.011288121999996292,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed73",
+      "stress": true,
+      "baseline": 292.0,
+      "oracle_gain": 48.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          9
+        ],
+        "gain": 48.0,
+        "calls": 1,
+        "bound": 244.0,
+        "objective": 244.0,
+        "nodes": 1,
+        "seconds": 0.009297032999995736,
+        "solver_seconds": 0.005995128999984445
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 48.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.026993763999996645,
+          "solver_seconds": 0.009072615999969003,
+          "screened": 38
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 48.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.033741387000020495,
+          "solver_seconds": 0.011115474000064296,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 48.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.028678738999985853,
+          "solver_seconds": 0.010913238000000547,
+          "screened": 38
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 48.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04469129699998575,
+          "solver_seconds": 0.013361270999951103,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 48.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.030055023999977948,
+          "solver_seconds": 0.011699365000026773,
+          "screened": 38
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 48.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.038738263999960054,
+          "solver_seconds": 0.016397391999987576,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed74",
+      "stress": true,
+      "baseline": 434.0,
+      "oracle_gain": 56.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          1,
+          7
+        ],
+        "gain": 56.0,
+        "calls": 1,
+        "bound": 378.0,
+        "objective": 378.0,
+        "nodes": 1,
+        "seconds": 0.030975475999980517,
+        "solver_seconds": 0.022576700999991317
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 43.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 25.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.04393282199998794,
+          "solver_seconds": 0.016747553000072912,
+          "screened": 25
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 43.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 24.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.05105218200003492,
+          "solver_seconds": 0.021769821000020784,
+          "screened": 36,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 12,
+          "targets": 14
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 43.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 24.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.04950756799996725,
+          "solver_seconds": 0.021546518999912223,
+          "screened": 27
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 56.0,
+          "indices": [
+            1,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06747966899996527,
+          "solver_seconds": 0.029896357000041007,
+          "screened": 38,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 14,
+          "trace": [
+            {
+              "covered": 12,
+              "floor_after": 43.5,
+              "floor_before": 43.5,
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "live_after": 2,
+              "live_before": 14,
+              "marginal": 12,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 10,
+              "floor_after": 56.0,
+              "floor_before": 43.5,
+              "indices": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "live_after": 0,
+              "live_before": 2,
+              "marginal": 2,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 8,
+          "auxiliary": 1,
+          "gain": 56.0,
+          "indices": [
+            1,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.10276184399998556,
+          "solver_seconds": 0.044709661999888795,
+          "screened": 32
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 56.0,
+          "indices": [
+            1,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06569063999995706,
+          "solver_seconds": 0.029452499999933934,
+          "screened": 38,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 14
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed75",
+      "stress": true,
+      "baseline": 418.0,
+      "oracle_gain": 50.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          8
+        ],
+        "gain": 50.5,
+        "calls": 1,
+        "bound": 367.5,
+        "objective": 367.5,
+        "nodes": 1,
+        "seconds": 0.012319572000023982,
+        "solver_seconds": 0.007602600000041093
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 50.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.035170872000037434,
+          "solver_seconds": 0.009546509000017522,
+          "screened": 38
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 50.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.030849299999999857,
+          "solver_seconds": 0.010391823000020395,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 50.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.02815732599998455,
+          "solver_seconds": 0.009995415999981105,
+          "screened": 38
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 50.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03214540700002999,
+          "solver_seconds": 0.009576285000036933,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 50.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.027352281999981187,
+          "solver_seconds": 0.00856040300004679,
+          "screened": 38
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 50.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.028799509999998918,
+          "solver_seconds": 0.008248533999960728,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed76",
+      "stress": true,
+      "baseline": 299.0,
+      "oracle_gain": 44.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          8
+        ],
+        "gain": 44.0,
+        "calls": 1,
+        "bound": 255.0,
+        "objective": 255.0,
+        "nodes": 1,
+        "seconds": 0.009846194000033393,
+        "solver_seconds": 0.0061532590000297205
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03873468900002308,
+          "solver_seconds": 0.014027097999985472,
+          "screened": 37
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.040258888000039406,
+          "solver_seconds": 0.015073821999976644,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03739679699998533,
+          "solver_seconds": 0.013688257000012527,
+          "screened": 37
+        },
+        "multi_4": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04516101899997693,
+          "solver_seconds": 0.01629661800006943,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03490360099999634,
+          "solver_seconds": 0.012345429999982116,
+          "screened": 37
+        },
+        "multi_500": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03992539400002215,
+          "solver_seconds": 0.012965301999997791,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed77",
+      "stress": true,
+      "baseline": 304.0,
+      "oracle_gain": 38.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          9
+        ],
+        "gain": 38.5,
+        "calls": 1,
+        "bound": 265.5,
+        "objective": 265.5,
+        "nodes": 1,
+        "seconds": 0.018517940000037925,
+        "solver_seconds": 0.014543964000040432
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04265977000000021,
+          "solver_seconds": 0.016507469000032415,
+          "screened": 36
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.0420929469999578,
+          "solver_seconds": 0.016217818000029638,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05746258200002785,
+          "solver_seconds": 0.026761465999982192,
+          "screened": 36
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05512393500004009,
+          "solver_seconds": 0.026256720999981553,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05066203799998448,
+          "solver_seconds": 0.022692663999976048,
+          "screened": 36
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.058081333000018276,
+          "solver_seconds": 0.026024769000059678,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed78",
+      "stress": true,
+      "baseline": 334.0,
+      "oracle_gain": 30.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          1,
+          9
+        ],
+        "gain": 30.5,
+        "calls": 1,
+        "bound": 303.5,
+        "objective": 303.5,
+        "nodes": 1,
+        "seconds": 0.03491594700000178,
+        "solver_seconds": 0.030521184999997786
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 4.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.07431236899998339,
+          "solver_seconds": 0.04956264600002669,
+          "screened": 30
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 30.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 6.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.07023522999998022,
+          "solver_seconds": 0.04007119900001044,
+          "screened": 31,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 3,
+          "targets": 4
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 4.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.0924779289999833,
+          "solver_seconds": 0.059565870000028553,
+          "screened": 30
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 30.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 6.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.10713433900002656,
+          "solver_seconds": 0.0673776340000245,
+          "screened": 34,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 4,
+          "trace": [
+            {
+              "covered": 3,
+              "floor_after": 30.5,
+              "floor_before": 30.0,
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "live_after": 3,
+              "live_before": 4,
+              "marginal": 3,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 3,
+              "floor_after": 30.5,
+              "floor_before": 30.5,
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "live_after": 0,
+              "live_before": 3,
+              "marginal": 1,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 9,
+          "auxiliary": 1,
+          "gain": 30.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.1701393079999889,
+          "solver_seconds": 0.10678826900004879,
+          "screened": 31
+        },
+        "multi_500": {
+          "calls": 7,
+          "auxiliary": 3,
+          "gain": 30.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.15005617899998924,
+          "solver_seconds": 0.09901645699989103,
+          "screened": 35,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 4
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed79",
+      "stress": true,
+      "baseline": 281.0,
+      "oracle_gain": 38.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          7
+        ],
+        "gain": 38.5,
+        "calls": 1,
+        "bound": 242.5,
+        "objective": 242.5,
+        "nodes": 1,
+        "seconds": 0.022646680000036667,
+        "solver_seconds": 0.018925863999982084
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04589579399998911,
+          "solver_seconds": 0.01706095499997673,
+          "screened": 36
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04138079500000913,
+          "solver_seconds": 0.012156485999923916,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04405063299998346,
+          "solver_seconds": 0.016502136999974937,
+          "screened": 36
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.052699543000017,
+          "solver_seconds": 0.017195359999959692,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0520592700000293,
+          "solver_seconds": 0.020584217000021,
+          "screened": 36
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 38.5,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0567207110000254,
+          "solver_seconds": 0.02044687700004033,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed80",
+      "stress": true,
+      "baseline": 397.0,
+      "oracle_gain": 37.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          3,
+          7
+        ],
+        "gain": 37.5,
+        "calls": 1,
+        "bound": 359.5,
+        "objective": 359.5,
+        "nodes": 1,
+        "seconds": 0.017006010999978116,
+        "solver_seconds": 0.012736786999994365
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 36.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 24.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.054270942000016476,
+          "solver_seconds": 0.031322600999999395,
+          "screened": 18
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 36.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 20.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.0560797659999821,
+          "solver_seconds": 0.02951744099999587,
+          "screened": 26,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 17,
+          "targets": 19
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 22.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.07552526700004591,
+          "solver_seconds": 0.04743282800001225,
+          "screened": 23
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 36.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 18.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.07451496200002339,
+          "solver_seconds": 0.04109609800002545,
+          "screened": 26,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 19,
+          "targets": 19,
+          "trace": [
+            {
+              "covered": 17,
+              "floor_after": 36.5,
+              "floor_before": 36.5,
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "live_after": 10,
+              "live_before": 19,
+              "marginal": 17,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 16,
+              "floor_after": 36.5,
+              "floor_before": 36.5,
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "live_after": 10,
+              "live_before": 10,
+              "marginal": 2,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 11,
+          "auxiliary": 1,
+          "gain": 37.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.1846111919999771,
+          "solver_seconds": 0.1162099670001453,
+          "screened": 29
+        },
+        "multi_500": {
+          "calls": 15,
+          "auxiliary": 3,
+          "gain": 37.5,
+          "indices": [
+            3,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.3315369040000178,
+          "solver_seconds": 0.2088122860001249,
+          "screened": 27,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 19,
+          "targets": 19
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed81",
+      "stress": true,
+      "baseline": 294.99999999999994,
+      "oracle_gain": 40.49999999999994,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          7
+        ],
+        "gain": 40.49999999999994,
+        "calls": 1,
+        "bound": 254.5,
+        "objective": 254.5,
+        "nodes": 1,
+        "seconds": 0.02361346200001435,
+        "solver_seconds": 0.01930333600000722
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.49999999999994,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 8.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04677170899998373,
+          "solver_seconds": 0.022184798999944633,
+          "screened": 25
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 40.49999999999994,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 3.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.0508544329999836,
+          "solver_seconds": 0.021651547999965715,
+          "screened": 35,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 10,
+          "targets": 12
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 40.49999999999994,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 7.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.05439093600000433,
+          "solver_seconds": 0.024120514000117055,
+          "screened": 25
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 40.49999999999994,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 3.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.0645238629999767,
+          "solver_seconds": 0.027636093000069195,
+          "screened": 35,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 12,
+          "targets": 12,
+          "trace": [
+            {
+              "covered": 10,
+              "floor_after": 40.49999999999999,
+              "floor_before": 40.49999999999999,
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "live_after": 2,
+              "live_before": 12,
+              "marginal": 10,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 9,
+              "floor_after": 40.49999999999999,
+              "floor_before": 40.49999999999999,
+              "indices": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "live_after": 2,
+              "live_before": 2,
+              "marginal": 2,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 11,
+          "auxiliary": 1,
+          "gain": 40.49999999999994,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.15942399900001192,
+          "solver_seconds": 0.08652792600008752,
+          "screened": 29
+        },
+        "multi_500": {
+          "calls": 6,
+          "auxiliary": 3,
+          "gain": 40.49999999999994,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.10594883900000696,
+          "solver_seconds": 0.049799344000007295,
+          "screened": 36,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 12,
+          "targets": 12
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed82",
+      "stress": true,
+      "baseline": 412.0,
+      "oracle_gain": 32.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          5,
+          9
+        ],
+        "gain": 32.0,
+        "calls": 1,
+        "bound": 380.0,
+        "objective": 380.0,
+        "nodes": 1,
+        "seconds": 0.010768976999997903,
+        "solver_seconds": 0.006902694999951109
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 32.0,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.023902608000014425,
+          "solver_seconds": 0.0073609350000083396,
+          "screened": 38
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 32.0,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03219932499996503,
+          "solver_seconds": 0.007676253999932214,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 32.0,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.024705197000002954,
+          "solver_seconds": 0.007512291999944409,
+          "screened": 38
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 32.0,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.027069289999985813,
+          "solver_seconds": 0.007515130999934172,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 32.0,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.02923773100002336,
+          "solver_seconds": 0.009832441000014569,
+          "screened": 38
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 32.0,
+          "indices": [
+            5,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.026505808000024444,
+          "solver_seconds": 0.007851018999986081,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed83",
+      "stress": true,
+      "baseline": 343.0,
+      "oracle_gain": 33.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          9
+        ],
+        "gain": 33.0,
+        "calls": 1,
+        "bound": 310.0,
+        "objective": 310.0,
+        "nodes": 1,
+        "seconds": 0.015145467000024837,
+        "solver_seconds": 0.011086200000022473
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 29.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 5.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.07619241700001567,
+          "solver_seconds": 0.020709900999918318,
+          "screened": 34
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 29.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 5.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.08066339800001288,
+          "solver_seconds": 0.05111255400004211,
+          "screened": 34,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 29.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 3.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.05001286300000629,
+          "solver_seconds": 0.02064925599995604,
+          "screened": 34
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 29.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 3.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.050740348000033464,
+          "solver_seconds": 0.01984351100003323,
+          "screened": 34,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 5,
+          "auxiliary": 1,
+          "gain": 33.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05963462500000105,
+          "solver_seconds": 0.026941641999997046,
+          "screened": 35
+        },
+        "multi_500": {
+          "calls": 5,
+          "auxiliary": 1,
+          "gain": 33.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0622493449999979,
+          "solver_seconds": 0.025970427999993717,
+          "screened": 35,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed84",
+      "stress": true,
+      "baseline": 374.0,
+      "oracle_gain": 40.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          7
+        ],
+        "gain": 40.0,
+        "calls": 1,
+        "bound": 334.0,
+        "objective": 334.0,
+        "nodes": 1,
+        "seconds": 0.043154205999996975,
+        "solver_seconds": 0.03920366499994543
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 37.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 10.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.055273544000044694,
+          "solver_seconds": 0.03163557599998512,
+          "screened": 22
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 37.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 13.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.0568539390000069,
+          "solver_seconds": 0.02876532199996973,
+          "screened": 24,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 10,
+          "targets": 13
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 37.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 10.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.07689181799997868,
+          "solver_seconds": 0.044127295999999205,
+          "screened": 25
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 37.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 13.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.07972977999997966,
+          "solver_seconds": 0.04314087699998481,
+          "screened": 31,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 13,
+          "targets": 13,
+          "trace": [
+            {
+              "covered": 10,
+              "floor_after": 37.0,
+              "floor_before": 37.0,
+              "indices": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "live_after": 9,
+              "live_before": 13,
+              "marginal": 10,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 9,
+              "floor_after": 37.0,
+              "floor_before": 37.0,
+              "indices": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "live_after": 2,
+              "live_before": 9,
+              "marginal": 3,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 10,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.22798068000003013,
+          "solver_seconds": 0.1513688290002051,
+          "screened": 30
+        },
+        "multi_500": {
+          "calls": 8,
+          "auxiliary": 3,
+          "gain": 40.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.19555192299998225,
+          "solver_seconds": 0.11527173500007848,
+          "screened": 34,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 13,
+          "targets": 13
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed85",
+      "stress": true,
+      "baseline": 370.0,
+      "oracle_gain": 51.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          1,
+          9
+        ],
+        "gain": 51.5,
+        "calls": 1,
+        "bound": 318.5,
+        "objective": 318.5,
+        "nodes": 1,
+        "seconds": 0.008548004000033416,
+        "solver_seconds": 0.0046521280000320075
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 39.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 19.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.057417895000014596,
+          "solver_seconds": 0.03250216399999317,
+          "screened": 26
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 39.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 19.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.06072358300002634,
+          "solver_seconds": 0.030293752000034146,
+          "screened": 32,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 12,
+          "targets": 14
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 39.5,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 19.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.06448244300003125,
+          "solver_seconds": 0.033057605000010426,
+          "screened": 26
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 51.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.07053610299999491,
+          "solver_seconds": 0.03420228099992073,
+          "screened": 38,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 14,
+          "trace": [
+            {
+              "covered": 12,
+              "floor_after": 39.5,
+              "floor_before": 39.5,
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "live_after": 6,
+              "live_before": 14,
+              "marginal": 12,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 10,
+              "floor_after": 51.5,
+              "floor_before": 39.5,
+              "indices": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "live_after": 0,
+              "live_before": 6,
+              "marginal": 2,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 9,
+          "auxiliary": 1,
+          "gain": 51.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.16242533700000195,
+          "solver_seconds": 0.10019054999997934,
+          "screened": 31
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 51.5,
+          "indices": [
+            1,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06812841900000421,
+          "solver_seconds": 0.03176390599998058,
+          "screened": 38,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 14
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed86",
+      "stress": true,
+      "baseline": 346.0,
+      "oracle_gain": 50.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          9
+        ],
+        "gain": 50.0,
+        "calls": 1,
+        "bound": 296.0,
+        "objective": 296.0,
+        "nodes": 1,
+        "seconds": 0.011321482000028027,
+        "solver_seconds": 0.008013347999963116
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 50.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 3.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04113213800002313,
+          "solver_seconds": 0.01641298800001323,
+          "screened": 31
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 50.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 3.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04099241199998005,
+          "solver_seconds": 0.014502557000014349,
+          "screened": 37,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 7,
+          "targets": 8
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 50.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 3.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.0447765870000012,
+          "solver_seconds": 0.017874194000000898,
+          "screened": 32
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 50.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05256919400000015,
+          "solver_seconds": 0.021214771999893856,
+          "screened": 38,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 8,
+          "targets": 8,
+          "trace": [
+            {
+              "covered": 7,
+              "floor_after": 50.0,
+              "floor_before": 50.0,
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "live_after": 1,
+              "live_before": 8,
+              "marginal": 7,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 6,
+              "floor_after": 50.0,
+              "floor_before": 50.0,
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "live_after": 0,
+              "live_before": 1,
+              "marginal": 1,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 8,
+          "auxiliary": 1,
+          "gain": 50.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.08431784200001857,
+          "solver_seconds": 0.031506344999968405,
+          "screened": 32
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 50.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0592744399999674,
+          "solver_seconds": 0.02214784100004863,
+          "screened": 38,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 8,
+          "targets": 8
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed87",
+      "stress": true,
+      "baseline": 315.0,
+      "oracle_gain": 45.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          7,
+          9
+        ],
+        "gain": 45.5,
+        "calls": 1,
+        "bound": 269.5,
+        "objective": 269.5,
+        "nodes": 1,
+        "seconds": 0.017271904000040195,
+        "solver_seconds": 0.011454859000025408
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 45.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.035788742000022467,
+          "solver_seconds": 0.016200612000034198,
+          "screened": 38
+        },
+        "multi_3": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 45.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04057351900002004,
+          "solver_seconds": 0.016405391000034797,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 45.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.11044255899997779,
+          "solver_seconds": 0.016592876000004253,
+          "screened": 38
+        },
+        "multi_4": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 45.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.03498136100000693,
+          "solver_seconds": 0.011719017000018539,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 45.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0400410089999923,
+          "solver_seconds": 0.015538372999969852,
+          "screened": 38
+        },
+        "multi_500": {
+          "calls": 2,
+          "auxiliary": 1,
+          "gain": 45.5,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04669360999997707,
+          "solver_seconds": 0.015937172000064947,
+          "screened": 38,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed88",
+      "stress": true,
+      "baseline": 351.0,
+      "oracle_gain": 34.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          5,
+          6
+        ],
+        "gain": 34.0,
+        "calls": 1,
+        "bound": 317.0,
+        "objective": 317.0,
+        "nodes": 1,
+        "seconds": 0.0145162659999869,
+        "solver_seconds": 0.009727490999978272
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 34.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 3.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.040859081999997215,
+          "solver_seconds": 0.01718967899995505,
+          "screened": 36
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 34.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 3.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04792750199999318,
+          "solver_seconds": 0.018510811000055583,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 34.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.057083664000003864,
+          "solver_seconds": 0.02165394799999376,
+          "screened": 36
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 34.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05579096200000322,
+          "solver_seconds": 0.023039139999980307,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 34.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06260285099995144,
+          "solver_seconds": 0.026416089999997894,
+          "screened": 36
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 34.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05337973399997509,
+          "solver_seconds": 0.02208880500000987,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed89",
+      "stress": true,
+      "baseline": 368.0,
+      "oracle_gain": 62.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          3,
+          9
+        ],
+        "gain": 62.0,
+        "calls": 1,
+        "bound": 306.0,
+        "objective": 306.0,
+        "nodes": 1,
+        "seconds": 0.04400562900002569,
+        "solver_seconds": 0.03855222500004629
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 59.0,
+          "indices": [
+            4
+          ],
+          "regret_bound": 24.0,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.0792469639999922,
+          "solver_seconds": 0.04102891700000555,
+          "screened": 26
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 58.5,
+          "indices": [
+            4,
+            6
+          ],
+          "regret_bound": 10.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.044814854999970066,
+          "solver_seconds": 0.01557768599997189,
+          "screened": 29,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 16
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 62.0,
+          "indices": [
+            3,
+            9
+          ],
+          "regret_bound": 20.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.05955596400002605,
+          "solver_seconds": 0.03045208700001467,
+          "screened": 27
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 2,
+          "gain": 58.5,
+          "indices": [
+            4,
+            6
+          ],
+          "regret_bound": 3.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.04863862999997082,
+          "solver_seconds": 0.018077362000042285,
+          "screened": 29,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 16,
+          "trace": [
+            {
+              "covered": 14,
+              "floor_after": 62.0,
+              "floor_before": 59.0,
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "live_after": 2,
+              "live_before": 16,
+              "marginal": 14,
+              "run_id": 3,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 9,
+          "auxiliary": 1,
+          "gain": 62.0,
+          "indices": [
+            3,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.1370539170000029,
+          "solver_seconds": 0.06947176300002411,
+          "screened": 31
+        },
+        "multi_500": {
+          "calls": 5,
+          "auxiliary": 2,
+          "gain": 62.0,
+          "indices": [
+            3,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05742625699997461,
+          "solver_seconds": 0.021277388999976665,
+          "screened": 36,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 14,
+          "targets": 16
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed90",
+      "stress": true,
+      "baseline": 306.0,
+      "oracle_gain": 44.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          8
+        ],
+        "gain": 44.5,
+        "calls": 1,
+        "bound": 261.5,
+        "objective": 261.5,
+        "nodes": 1,
+        "seconds": 0.01270957700000963,
+        "solver_seconds": 0.00723917700003085
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 2.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04294642400003568,
+          "solver_seconds": 0.015949322999972537,
+          "screened": 35
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 2.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.03832235599998057,
+          "solver_seconds": 0.012247623000064323,
+          "screened": 35,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 44.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06390658199995869,
+          "solver_seconds": 0.022192209999957413,
+          "screened": 36
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 44.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0568508970000039,
+          "solver_seconds": 0.020697882000092704,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 44.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0459250769999926,
+          "solver_seconds": 0.015314723000017239,
+          "screened": 36
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 44.5,
+          "indices": [
+            6,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06282559699997137,
+          "solver_seconds": 0.02227493800000957,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed91",
+      "stress": true,
+      "baseline": 407.0,
+      "oracle_gain": 42.5,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          0,
+          8
+        ],
+        "gain": 42.5,
+        "calls": 1,
+        "bound": 364.5,
+        "objective": 364.5,
+        "nodes": 1,
+        "seconds": 0.0370294539999918,
+        "solver_seconds": 0.03187693800003899
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            0,
+            8
+          ],
+          "regret_bound": 8.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04433728299994755,
+          "solver_seconds": 0.017179490999978952,
+          "screened": 28
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 41.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 2.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.054424960999995164,
+          "solver_seconds": 0.020612829000015154,
+          "screened": 31,
+          "partial_calls": 1,
+          "method": "enumerated",
+          "planned_coverage": 11,
+          "targets": 12
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            0,
+            8
+          ],
+          "regret_bound": 8.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.07236254599996528,
+          "solver_seconds": 0.03638468099995862,
+          "screened": 29
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 3,
+          "gain": 41.0,
+          "indices": [
+            8,
+            9
+          ],
+          "regret_bound": 2.5,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.1074837830000206,
+          "solver_seconds": 0.049184679999996206,
+          "screened": 32,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 12,
+          "targets": 12,
+          "trace": [
+            {
+              "covered": 11,
+              "floor_after": 41.0,
+              "floor_before": 41.0,
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "live_after": 7,
+              "live_before": 12,
+              "marginal": 11,
+              "run_id": 3,
+              "status": "optimal"
+            },
+            {
+              "covered": 10,
+              "floor_after": 41.0,
+              "floor_before": 41.0,
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "live_after": 6,
+              "live_before": 7,
+              "marginal": 1,
+              "run_id": 4,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 8,
+          "auxiliary": 1,
+          "gain": 42.5,
+          "indices": [
+            0,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.19505837599996312,
+          "solver_seconds": 0.12631216199991968,
+          "screened": 32
+        },
+        "multi_500": {
+          "calls": 7,
+          "auxiliary": 3,
+          "gain": 42.5,
+          "indices": [
+            0,
+            8
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.15778118700001187,
+          "solver_seconds": 0.08836429799993084,
+          "screened": 35,
+          "partial_calls": 2,
+          "method": "full_union",
+          "planned_coverage": 12,
+          "targets": 12
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed92",
+      "stress": true,
+      "baseline": 284.0,
+      "oracle_gain": 30.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          7
+        ],
+        "gain": 29.999999999999943,
+        "calls": 1,
+        "bound": 254.00000000000003,
+        "objective": 254.00000000000006,
+        "nodes": 1,
+        "seconds": 0.018133201000011923,
+        "solver_seconds": 0.013969195000015588
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.05036385699997936,
+          "solver_seconds": 0.024617486999943594,
+          "screened": 36
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.05020518200001334,
+          "solver_seconds": 0.022430932999952802,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05739619799999218,
+          "solver_seconds": 0.029009894999944663,
+          "screened": 36
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.07517829900001516,
+          "solver_seconds": 0.035522494999952414,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.07325479100001075,
+          "solver_seconds": 0.03541499600004272,
+          "screened": 36
+        },
+        "multi_500": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 30.0,
+          "indices": [
+            6,
+            7
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.0684161579999909,
+          "solver_seconds": 0.02830771199995752,
+          "screened": 36,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed93",
+      "stress": true,
+      "baseline": 365.0,
+      "oracle_gain": 44.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          6,
+          9
+        ],
+        "gain": 44.0,
+        "calls": 1,
+        "bound": 321.0,
+        "objective": 321.0,
+        "nodes": 1,
+        "seconds": 0.014721004000023186,
+        "solver_seconds": 0.009632619000001341
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 2.0,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.04234791600003973,
+          "solver_seconds": 0.015403272000014567,
+          "screened": 34
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 44.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.043737667000016245,
+          "solver_seconds": 0.015997457999958442,
+          "screened": 38,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 4
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 1.5,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.06236128599999802,
+          "solver_seconds": 0.023634183000012854,
+          "screened": 34
+        },
+        "multi_4": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 44.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05695087699996293,
+          "solver_seconds": 0.020935199000007287,
+          "screened": 38,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 4,
+          "trace": [
+            {
+              "covered": 4,
+              "floor_after": 44.0,
+              "floor_before": 44.0,
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "live_after": 0,
+              "live_before": 4,
+              "marginal": 4,
+              "run_id": 3,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 6,
+          "auxiliary": 1,
+          "gain": 44.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.08423396499995306,
+          "solver_seconds": 0.03921395500003655,
+          "screened": 34
+        },
+        "multi_500": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 44.0,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.043526002000021435,
+          "solver_seconds": 0.01686299800002189,
+          "screened": 38,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 4
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed94",
+      "stress": true,
+      "baseline": 316.0,
+      "oracle_gain": 40.0,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          5,
+          6
+        ],
+        "gain": 40.0,
+        "calls": 1,
+        "bound": 276.0,
+        "objective": 276.0,
+        "nodes": 1,
+        "seconds": 0.017715296000005765,
+        "solver_seconds": 0.013785337000001618
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04512595500000316,
+          "solver_seconds": 0.02053990399997474,
+          "screened": 37
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04777724699999908,
+          "solver_seconds": 0.01994385099999363,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_4": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.06199125099999492,
+          "solver_seconds": 0.02860229100002698,
+          "screened": 37
+        },
+        "multi_4": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.05665445800002544,
+          "solver_seconds": 0.024521921000030034,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        },
+        "transfer_500": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04011671699998942,
+          "solver_seconds": 0.015757991999976184,
+          "screened": 37
+        },
+        "multi_500": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 40.0,
+          "indices": [
+            5,
+            6
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.04790664999995897,
+          "solver_seconds": 0.019293748999984928,
+          "screened": 37,
+          "partial_calls": 0,
+          "method": "empty",
+          "planned_coverage": 0,
+          "targets": 0
+        }
+      }
+    },
+    {
+      "name": "seeded_facility_5x12_seed95",
+      "stress": true,
+      "baseline": 320.9999999999999,
+      "oracle_gain": 28.999999999999886,
+      "oracle_calls": 55,
+      "admissible": 39,
+      "integrated": {
+        "indices": [
+          7,
+          9
+        ],
+        "gain": 28.999999999999886,
+        "calls": 1,
+        "bound": 292.0,
+        "objective": 292.0,
+        "nodes": 1,
+        "seconds": 0.03590084299997898,
+        "solver_seconds": 0.031917921999990995
+      },
+      "trials": {
+        "transfer_3": {
+          "calls": 3,
+          "auxiliary": 1,
+          "gain": 27.499999999999886,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 9.500000000000114,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.061373677000005955,
+          "solver_seconds": 0.03951365000006035,
+          "screened": 29
+        },
+        "multi_3": {
+          "calls": 3,
+          "auxiliary": 2,
+          "gain": 27.499999999999886,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 10.000000000000114,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.061796762999961175,
+          "solver_seconds": 0.035173783000061576,
+          "screened": 33,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 5
+        },
+        "transfer_4": {
+          "calls": 4,
+          "auxiliary": 1,
+          "gain": 28.999999999999886,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 5.000000000000114,
+          "hit": true,
+          "certified": false,
+          "seconds": 0.08721038699997052,
+          "solver_seconds": 0.053569812000034744,
+          "screened": 29
+        },
+        "multi_4": {
+          "calls": 4,
+          "auxiliary": 2,
+          "gain": 27.499999999999886,
+          "indices": [
+            6,
+            9
+          ],
+          "regret_bound": 9.500000000000114,
+          "hit": false,
+          "certified": false,
+          "seconds": 0.10479894600001671,
+          "solver_seconds": 0.06531517299993084,
+          "screened": 33,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 5,
+          "trace": [
+            {
+              "covered": 4,
+              "floor_after": 27.499999999999993,
+              "floor_before": 27.499999999999993,
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "live_after": 1,
+              "live_before": 5,
+              "marginal": 4,
+              "run_id": 3,
+              "status": "optimal"
+            }
+          ]
+        },
+        "transfer_500": {
+          "calls": 11,
+          "auxiliary": 1,
+          "gain": 28.999999999999886,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.22304923199999394,
+          "solver_seconds": 0.15227731199991013,
+          "screened": 29
+        },
+        "multi_500": {
+          "calls": 8,
+          "auxiliary": 2,
+          "gain": 28.999999999999886,
+          "indices": [
+            7,
+            9
+          ],
+          "regret_bound": 0.0,
+          "hit": true,
+          "certified": true,
+          "seconds": 0.17449549200000547,
+          "solver_seconds": 0.11684373599996434,
+          "screened": 33,
+          "partial_calls": 1,
+          "method": "full_union",
+          "planned_coverage": 4,
+          "targets": 5
+        }
+      }
+    }
+  ],
+  "all_passed": true
+}
