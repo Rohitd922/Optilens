@@ -11,6 +11,9 @@ $9.5-1=8.5$ for singles. The all-expansions solution actually needs only
 site 3 expanded. Repricing it with site 3 discounted attains 19.5. One
 verification solve for that pair completes the certificate.
 
+For several partial relaxations, see [budgeted group selection](multi.md).
+The `multi` strategy extends `transfer` and revisits seed 74.
+
 ## Use and audit
 
 ~~~python
@@ -55,7 +58,7 @@ are available. Otherwise the original LP pricing rule applies when the union
 is incompatible or already in the menu. A fresh objective-only MILP menu
 with multiple portfolios may also buy one LP solve if the largest box
 ceiling exceeds the best floor including zero. Cached baseline LP prices
-remain usable. No strategy buys more than one auxiliary solve per invocation.
+remain usable. The three modes above buy at most one auxiliary solve per invocation.
 A failed auxiliary run supplies no evidence. Unbounded candidates may retain
 a null ceiling and prevent certification.
 

@@ -329,6 +329,12 @@ can win. `--strategy reuse` keeps the original pricing policy. The default
 is `interval`. See the [proofs and integrated MILP comparison](docs/transfer.md)
 and the [reproducible audit](benchmarks/transfer.json).
 
+Use `--strategy multi` to choose several partial MILP relaxations.
+`--max-auxiliary 3` allows up to three auxiliary calls within the existing
+solver budget. The planner reserves one call for an admissible portfolio
+when possible. See the [selection proof and seed 74 walkthrough](docs/multi.md)
+and [31-case audit](benchmarks/multi.json).
+
 ## 8. Limits and next milestones
 
 - No language model or autonomous agent loop is connected to this engine.
